@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="header">
+    <text class="title">AA 记账记录</text>
+    <text class="desc">记录每一次欢乐时光</text>
+  </view>
+
+  <scroll-view class="list-section" scroll-y bindscrolltolower="loadMore">
+    <block wx:for="{{records}}" wx:key="_id">
+      <view class="card record-item" bindtap="viewDetail" bindlongpress="deleteRecord" data-id="{{item._id}}">
+        <view class="flex-row justify-between align-center margin-bottom">
+          <text class="date">{{item.dateStr}}</text>
+          <text class="status {{item.status === 'settled' ? 'text-success' : 'text-warning'}}">{{item.status === 'settled' ? '已结算' : '待处理'}}</text>
+        </view>
+        <view class="flex-row justify-between align-center">
+          <view class="flex-col">
+            <text class="amount-label">总金额</text>
+            <text class="amount-value">¥ {{item.totalAmountStr}}</text>
+          </view>
+          <view class="flex-col align-end">
+            <text class="member-count">{{item.members.length}} 人参与</text>
+            <text class="avg-text">人均 ¥ {{item.avgAmount}}</text>
+          </view>
+        </view>
+        <view class="member-preview flex-row">
+          <block wx:for="{{item.members}}" wx:for-item="member" wx:key="index" wx:if="{{index < 5}}">
+            <view class="member-tag">{{member.name}}</view>
+          </block>
+          <text wx:if="{{item.members.length > 5}}" class="more-tag">...</text>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{records.length === 0 && !loading}}" class="empty-state flex-col align-center">
+      <view class="empty-icon">🍱</view>
+      <text class="empty-text">暂无 AA 记账记录</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="loading-tip text-secondary">加载中...</view>
+  </scroll-view>
+
+  <view class="float-btn" hover-class="float-btn-hover" bindtap="navToCreate">+</view>
+</view>

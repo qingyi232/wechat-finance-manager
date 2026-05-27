@@ -1,0 +1,9 @@
+{
+  "name": "updateBudget",
+  "version": "1.0.0",
+  "description": "更新预算设置",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

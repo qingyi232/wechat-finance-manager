@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="header-section">
+    <text class="title">设置{{month}}预算</text>
+    <text class="subtitle">合理规划每一分钱</text>
+  </view>
+
+  <!-- 总预算设置 -->
+  <view class="card amount-card">
+    <text class="label">月度总预算 (元)</text>
+    <view class="flex-row align-center justify-between">
+      <text class="currency">¥</text>
+      <input class="amount-input" type="digit" placeholder="0.00" value="{{totalAmount}}" bindinput="onTotalAmountInput" focus />
+    </view>
+  </view>
+
+  <!-- 分类预算列表 -->
+  <view class="card category-section">
+    <text class="section-title">分类预算详情</text>
+    <view class="category-list">
+      <block wx:for="{{categories}}" wx:key="id">
+        <view class="category-item flex-row align-center justify-between">
+          <view class="flex-row align-center">
+            <view class="icon-dot bg-{{item.id}}"></view>
+            <text class="category-name">{{item.name}}</text>
+          </view>
+          <view class="input-wrap flex-row align-center">
+            <input class="category-input" type="digit" placeholder="未设置" value="{{item.amount}}" data-index="{{index}}" bindinput="onCategoryAmountInput" />
+            <text class="unit">元</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部保存 -->
+  <view class="bottom-btns">
+    <button class="save-btn" bindtap="saveBudget">保存设置</button>
+  </view>
+</view>

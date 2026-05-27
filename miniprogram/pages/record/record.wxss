@@ -1,0 +1,197 @@
+.type-switch {
+  background: #FFFFFF;
+  padding: 20rpx 0;
+}
+
+.switch-item {
+  padding: 16rpx 40rpx;
+  font-size: 30rpx;
+  color: #666666;
+  position: relative;
+}
+
+.switch-item.active {
+  color: #07C160;
+  font-weight: bold;
+}
+
+.switch-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 6rpx;
+  background: #07C160;
+  border-radius: 4rpx;
+}
+
+/* 金额输入卡片 */
+.amount-card {
+  margin-top: 24rpx;
+  padding: 40rpx 30rpx;
+  border-bottom: 4rpx solid #F0F2F5;
+  transition: border-color 0.3s;
+}
+
+.amount-card:focus-within {
+  border-bottom-color: #07C160;
+}
+
+.currency {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.amount-input {
+  flex: 1;
+  text-align: right;
+  font-size: 72rpx;
+  height: 100rpx;
+  font-weight: bold;
+  font-family: 'DIN Alternate', sans-serif;
+  color: #333333;
+}
+
+/* 分类选择卡片 */
+.category-card {
+  padding-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #666666;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.category-item {
+  width: 25%;
+  margin-bottom: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-box {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 24rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12rpx;
+  background-color: #F5F5F5;
+  transition: all 0.2s;
+}
+
+.icon-text {
+  font-size: 40rpx;
+}
+
+/* 激活状态外圈效果 */
+.category-item.active .icon-box {
+  transform: scale(1.08);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  border: 3rpx solid #07C160;
+}
+
+.category-item:active {
+  transform: scale(0.9);
+}
+
+.category-name {
+  font-size: 24rpx;
+  color: #666666;
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon-add {
+  background-color: #F0F2F5 !important;
+  border: 2rpx dashed #CCCCCC;
+}
+
+.icon-add .icon-text {
+  color: #999999;
+  font-size: 44rpx;
+  font-weight: normal;
+}
+
+/* 图标颜色分类 - 高级柔和色调 */
+.bg-food { background-color: #FFF3E0; }
+.bg-transport { background-color: #E3F2FD; }
+.bg-shopping { background-color: #FFEBEE; }
+.bg-home { background-color: #F3E5F5; }
+.bg-entertainment { background-color: #E0F7FA; }
+.bg-medical { background-color: #E8F5E9; }
+.bg-education { background-color: #E8EAF6; }
+.bg-salary { background-color: #FFF8E1; }
+.bg-bonus { background-color: #FBE9E7; }
+.bg-default { background-color: #F5F5F5; }
+
+/* 详情输入区 */
+.detail-card {
+  margin-top: 0;
+}
+
+.detail-item {
+  padding: 24rpx 0;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #999999;
+  width: 80rpx;
+  flex-shrink: 0;
+}
+
+.picker-text {
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.remark-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.divider {
+  height: 1rpx;
+  background-color: #F0F2F5;
+}
+
+/* 保存按钮 */
+.btn-wrap {
+  padding: 40rpx 24rpx 80rpx;
+}
+
+.save-btn {
+  background: #07C160;
+  color: #FFFFFF;
+  border-radius: 44rpx;
+  height: 90rpx;
+  line-height: 90rpx;
+  font-size: 34rpx;
+  font-weight: bold;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.25);
+  border: none;
+}
+
+.save-btn-hover {
+  opacity: 0.85;
+}

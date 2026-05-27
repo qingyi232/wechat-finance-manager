@@ -1,0 +1,77 @@
+/** 全局基础样式 **/
+page {
+  background-color: #F7F8FA; /* 清爽明亮的浅灰底色 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+  color: #333333;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+
+/* 通用卡片样式 */
+.card {
+  background-color: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.03); /* 轻微阴影，提升层次感 */
+}
+
+/* 通用文字颜色 */
+.text-primary { color: #333333; }
+.text-secondary { color: #888888; }
+.text-danger { color: #FF4D4F; } /* 支出红 */
+.text-success { color: #07C160; } /* 收入绿/微信主色调 */
+
+/* 通用 Flex 布局 */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.align-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+
+/* 骨架屏/加载占位动画 */
+@keyframes shimmer {
+  0% { background-position: -468rpx 0; }
+  100% { background-position: 468rpx 0; }
+}
+
+.skeleton {
+  background: #f6f7f8;
+  background-image: linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%);
+  background-repeat: no-repeat;
+  background-size: 800rpx 104rpx; 
+  display: inline-block;
+  position: relative;
+  animation: shimmer 1.2s infinite linear;
+}
+
+.empty-state {
+  padding: 100rpx 0;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  color: #999;
+}

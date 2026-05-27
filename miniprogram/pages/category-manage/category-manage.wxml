@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="header">
+    <text class="title">分类管理</text>
+    <text class="desc">个性化你的账本</text>
+  </view>
+
+  <view class="tab-box flex-row">
+    <view class="tab {{type === 'expense' ? 'active' : ''}}" bindtap="switchType" data-type="expense">支出</view>
+    <view class="tab {{type === 'income' ? 'active' : ''}}" bindtap="switchType" data-type="income">收入</view>
+  </view>
+
+  <view class="card list-section">
+    <view class="category-list">
+      <block wx:for="{{categories}}" wx:key="id">
+        <view class="category-item flex-row align-center justify-between">
+          <view class="flex-row align-center">
+            <view class="icon-box {{item.color || 'bg-default'}}">
+              <text class="icon-text">{{item.icon || '账'}}</text>
+            </view>
+            <text class="name">{{item.name}}</text>
+          </view>
+          <view class="actions flex-row align-center">
+            <text class="btn-edit" bindtap="editCategory" data-id="{{item.id}}">修改</text>
+            <text class="btn-delete" bindtap="deleteCategory" data-id="{{item.id}}" wx:if="{{!item.isDefault}}">删除</text>
+          </view>
+        </view>
+      </block>
+    </view>
+    
+    <view class="add-btn flex-row align-center justify-center" bindtap="addCategory">
+      <text class="plus">+</text>
+      <text>添加自定义分类</text>
+    </view>
+  </view>
+</view>

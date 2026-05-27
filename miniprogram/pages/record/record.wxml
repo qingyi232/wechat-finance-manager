@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 记账类型切换 -->
+  <view class="type-switch flex-row justify-center">
+    <view class="switch-item {{type === 'expense' ? 'active' : ''}}" bindtap="switchType" data-type="expense">支出</view>
+    <view class="switch-item {{type === 'income' ? 'active' : ''}}" bindtap="switchType" data-type="income">收入</view>
+  </view>
+
+  <!-- 金额输入区 -->
+  <view class="amount-card card flex-row align-center justify-between">
+    <text class="currency">¥</text>
+    <input class="amount-input" type="digit" placeholder="0.00" value="{{amount}}" bindinput="onAmountInput" placeholder-style="color: #CCCCCC;" focus />
+  </view>
+
+  <!-- 分类选择区 -->
+  <view class="category-card card">
+    <text class="section-title">选择分类</text>
+    <view class="category-grid">
+      <block wx:for="{{categoryList}}" wx:key="_id">
+        <view class="category-item {{selectedCategory === (item.id || item._id) ? 'active' : ''}}" bindtap="selectCategory" data-id="{{item.id || item._id}}">
+          <view class="icon-box {{item.color}}">
+            <text class="icon-text">{{item.icon}}</text>
+          </view>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </block>
+      <!-- 自定义添加按钮 -->
+      <view class="category-item flex-col align-center" bindtap="navToCategory">
+        <view class="icon-box icon-add">
+          <text class="icon-text">+</text>
+        </view>
+        <text class="category-name">管理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 详情输入区 -->
+  <view class="detail-card card flex-col">
+    <view class="detail-item flex-row align-center">
+      <text class="label">日期</text>
+      <picker mode="date" value="{{date}}" bindchange="bindDateChange">
+        <view class="picker-text">{{date}}</view>
+      </picker>
+    </view>
+    <view class="divider"></view>
+    <view class="detail-item flex-row align-center">
+      <text class="label">备注</text>
+      <input class="remark-input" placeholder="输入备注信息..." value="{{remark}}" bindinput="onRemarkInput" placeholder-style="color: #CCCCCC;" />
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="btn-wrap">
+    <button class="save-btn" hover-class="save-btn-hover" bindtap="saveBill">保存</button>
+  </view>
+</view>

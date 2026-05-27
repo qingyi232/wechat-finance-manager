@@ -1,0 +1,41 @@
+.container {
+  padding: 30rpx;
+}
+
+.settings-list {
+  padding: 0 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.settings-item {
+  height: 100rpx;
+}
+
+.item-label {
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.item-value {
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.divider {
+  height: 2rpx;
+  background: #F7F8FA;
+}
+
+.logout-section {
+  margin-top: 60rpx;
+}
+
+.logout-btn {
+  background: #FFFFFF;
+  color: #FF4D4F;
+  border: 2rpx solid #FF4D4F;
+  border-radius: 44rpx;
+  height: 90rpx;
+  line-height: 90rpx;
+  font-size: 30rpx;
+}

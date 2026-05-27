@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 顶部统计概览，沿用主色调(微信绿风格) -->
+  <view class="header-box flex-row justify-between align-center">
+    <view class="title-section">
+      <text class="title">数据统计</text>
+      <picker mode="date" fields="month" value="{{currentMonth}}" bindchange="onMonthChange">
+        <view class="month-filter flex-row align-center">
+          <text>{{currentMonth}}</text>
+          <view class="triangle-down-mini"></view>
+        </view>
+      </picker>
+    </view>
+    <view class="tab-box flex-row">
+      <view class="tab {{activeTab === 'expense' ? 'active' : ''}}" bindtap="switchTab" data-type="expense">支出</view>
+      <view class="tab {{activeTab === 'income' ? 'active' : ''}}" bindtap="switchTab" data-type="income">收入</view>
+    </view>
+  </view>
+
+  <!-- 图表占位区 -->
+  <view class="chart-card card">
+    <view class="chart-header flex-row justify-between align-center">
+      <text class="chart-title">本月{{activeTab === 'expense' ? '支出' : '收入'}}构成</text>
+      <view class="btn-report text-success" bindtap="navToReport">查看完整报告 ></view>
+    </view>
+    <view class="chart-placeholder flex-col align-center justify-center">
+      <view class="pie-chart" style="{{pieStyle}}"></view>
+      <text class="chart-total {{activeTab === 'expense' ? 'text-danger' : 'text-success'}}" style="margin-top:20rpx">¥ {{totalAmount}}</text>
+    </view>
+    <view class="legend-box" wx:if="{{legendList.length > 0}}">
+      <view class="legend-item" wx:for="{{legendList}}" wx:key="name">
+        <view class="legend-dot" style="background-color: {{item.chartColor}};"></view>
+        <text class="legend-name">{{item.name}}</text>
+        <text class="legend-percent">{{item.percent}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="rank-card card">
+    <text class="rank-title">{{activeTab === 'expense' ? '支出' : '收入'}}排行榜</text>
+    <view class="rank-list">
+      <block wx:for="{{chartData}}" wx:key="_id">
+        <view class="rank-item flex-row align-center">
+          <view class="rank-icon {{item.color || 'bg-default'}}">{{item.icon || '账'}}</view>
+          <view class="rank-info flex-row justify-between align-center">
+            <text class="item-name">{{item.name}}</text>
+            <text class="item-amount {{activeTab === 'expense' ? 'text-danger' : 'text-success'}}">{{item.amountStr}}</text>
+          </view>
+        </view>
+      </block>
+      <view wx:if="{{chartData.length === 0}}" class="empty-state text-secondary flex-col align-center">
+        <text style="margin: 40rpx 0;">暂无统计数据</text>
+      </view>
+    </view>
+  </view>
+</view>

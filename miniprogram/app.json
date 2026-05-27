@@ -1,0 +1,67 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/record/record",
+    "pages/statistics/statistics",
+    "pages/budget/budget",
+    "pages/mine/mine",
+    "pages/aa-record/aa-record",
+    "pages/report/report",
+    "pages/budget-set/budget-set",
+    "pages/category-manage/category-manage",
+    "pages/search/search",
+    "pages/export/export",
+    "pages/detail/detail",
+    "pages/about/about",
+    "pages/help/help",
+    "pages/aa-list/aa-list",
+    "pages/aa-detail/aa-detail",
+    "pages/category-add/category-add",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#07C160",
+    "navigationBarTitleText": "轻账",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07C160",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "明细",
+        "iconPath": "images/tabbar/detail.png",
+        "selectedIconPath": "images/tabbar/detail_active.png"
+      },
+      {
+        "pagePath": "pages/statistics/statistics",
+        "text": "统计",
+        "iconPath": "images/tabbar/statistics.png",
+        "selectedIconPath": "images/tabbar/statistics_active.png"
+      },
+      {
+        "pagePath": "pages/record/record",
+        "text": "记账",
+        "iconPath": "images/tabbar/record.png",
+        "selectedIconPath": "images/tabbar/record_active.png"
+      },
+      {
+        "pagePath": "pages/budget/budget",
+        "text": "预算",
+        "iconPath": "images/tabbar/budget.png",
+        "selectedIconPath": "images/tabbar/budget_active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine.png",
+        "selectedIconPath": "images/tabbar/mine_active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

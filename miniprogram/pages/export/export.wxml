@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="export-header">
+    <text class="title">导出账单数据</text>
+    <text class="subtitle">将您的财务数据导出为 Excel 格式</text>
+  </view>
+
+  <!-- 导出范围选择 -->
+  <view class="card range-card">
+    <text class="section-title">选择时间范围</text>
+    <view class="picker-group">
+      <picker mode="date" fields="month" value="{{startDate}}" bindchange="bindStartDateChange">
+        <view class="picker-item flex-row justify-between align-center">
+          <text class="label">开始月份</text>
+          <text class="picker-text">{{startDate}}</text>
+        </view>
+      </picker>
+      <view class="divider"></view>
+      <picker mode="date" fields="month" value="{{endDate}}" bindchange="bindEndDateChange">
+        <view class="picker-item flex-row justify-between align-center">
+          <text class="label">结束月份</text>
+          <text class="picker-text">{{endDate}}</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 导出选项 -->
+  <view class="card options-card">
+    <text class="section-title">导出选项</text>
+    <view class="option-item flex-row justify-between align-center">
+      <text class="label">包含备注信息</text>
+      <switch checked="{{includeRemark}}" bindchange="toggleRemark" color="#07C160" />
+    </view>
+    <view class="divider"></view>
+    <view class="option-item flex-row justify-between align-center">
+      <text class="label">导出分类汇总</text>
+      <switch checked="{{includeSummary}}" bindchange="toggleSummary" color="#07C160" />
+    </view>
+  </view>
+
+  <!-- 预览区域 -->
+  <view class="preview-tip text-secondary">
+    <text>导出后的文件将支持在微信中直接打开或发送给好友。数据格式将采用标准 CSV/Excel 结构。</text>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="bottom-btns">
+    <button class="export-btn" bindtap="startExport">生成导出文件</button>
+  </view>
+</view>

@@ -1,0 +1,94 @@
+.header-section {
+  background: #FFFFFF;
+  padding: 80rpx 0;
+  border-bottom-left-radius: 40rpx;
+  border-bottom-right-radius: 40rpx;
+}
+
+.category-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #FFFFFF;
+  font-size: 48rpx;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.category-name {
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 16rpx;
+}
+
+.amount {
+  font-size: 64rpx;
+  font-weight: bold;
+  font-family: 'DIN Alternate', sans-serif;
+}
+
+.detail-card {
+  margin-top: -20rpx;
+  padding: 10rpx 30rpx;
+}
+
+.detail-item {
+  padding: 30rpx 0;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #888888;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.divider {
+  height: 2rpx;
+  background: #F7F8FA;
+}
+
+.action-btns {
+  margin-top: 60rpx;
+  padding: 0 30rpx;
+}
+
+.btn-edit, .btn-delete {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+  margin: 0 15rpx;
+}
+
+.btn-edit {
+  background: #F0F9F4;
+  color: #07C160;
+  border: 2rpx solid #07C160;
+}
+
+.btn-delete {
+  background: #FFF1F0;
+  color: #FF4D4F;
+  border: 2rpx solid #FF4D4F;
+}
+
+/* 图标颜色 */
+.icon-food { background-color: #FF9F00; }
+.icon-transport { background-color: #00B5FF; }
+.icon-shopping { background-color: #FF4D4F; }
+.icon-home { background-color: #8A2BE2; }
+.icon-entertainment { background-color: #FF69B4; }
+.icon-medical { background-color: #07C160; }
+.icon-education { background-color: #1E90FF; }
+.icon-salary { background-color: #07C160; }
+.icon-bonus { background-color: #FFB800; }

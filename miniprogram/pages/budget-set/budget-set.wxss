@@ -1,0 +1,113 @@
+.header-section {
+  background: linear-gradient(135deg, #07C160 0%, #09D66A 100%);
+  padding: 80rpx 40rpx 60rpx;
+  color: #FFFFFF;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #888888;
+  margin-bottom: 20rpx;
+}
+
+.currency {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.amount-input {
+  flex: 1;
+  text-align: right;
+  font-size: 72rpx;
+  height: 100rpx;
+  font-weight: bold;
+  font-family: 'DIN Alternate', sans-serif;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.category-item {
+  padding: 30rpx 0;
+  border-bottom: 2rpx solid #F7F8FA;
+}
+
+.category-item:last-child {
+  border-bottom: none;
+}
+
+.icon-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+}
+
+.bg-food { background-color: #FFF3E0; }
+.bg-transport { background-color: #E3F2FD; }
+.bg-shopping { background-color: #FFEBEE; }
+.bg-home { background-color: #F3E5F5; }
+.bg-entertainment { background-color: #E0F7FA; }
+.bg-medical { background-color: #E8F5E9; }
+.bg-education { background-color: #E8EAF6; }
+.bg-salary { background-color: #FFF8E1; }
+.bg-bonus { background-color: #FBE9E7; }
+.bg-default { background-color: #F5F5F5; }
+
+.category-name {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.input-wrap {
+  background: #F7F8FA;
+  padding: 10rpx 20rpx;
+  border-radius: 12rpx;
+}
+
+.category-input {
+  width: 150rpx;
+  text-align: right;
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.unit {
+  font-size: 24rpx;
+  color: #999999;
+  margin-left: 10rpx;
+}
+
+.bottom-btns {
+  padding: 40rpx 30rpx 80rpx;
+}
+
+.save-btn {
+  background: #07C160;
+  color: #FFFFFF;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  height: 90rpx;
+  line-height: 90rpx;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.3);
+}

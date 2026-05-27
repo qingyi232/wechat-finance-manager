@@ -1,0 +1,115 @@
+.header {
+  background: linear-gradient(135deg, #07C160 0%, #09D66A 100%);
+  padding: 80rpx 40rpx 60rpx;
+  color: #FFFFFF;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.desc {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+.list-section {
+  height: calc(100vh - 220rpx);
+  padding-bottom: 40rpx;
+}
+
+.record-item {
+  padding: 30rpx;
+  margin: 24rpx;
+}
+
+.date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.status {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.amount-label {
+  font-size: 24rpx;
+  color: #888;
+  margin-bottom: 8rpx;
+}
+
+.amount-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  font-family: 'DIN Alternate', sans-serif;
+}
+
+.member-count {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.avg-text {
+  font-size: 28rpx;
+  color: #07C160;
+  font-weight: 500;
+}
+
+.member-preview {
+  margin-top: 24rpx;
+  flex-wrap: wrap;
+}
+
+.member-tag {
+  background: #F0F2F5;
+  color: #666;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.more-tag {
+  color: #999;
+  font-size: 22rpx;
+}
+
+.margin-bottom {
+  margin-bottom: 20rpx;
+}
+
+.loading-tip {
+  text-align: center;
+  padding: 30rpx;
+  font-size: 24rpx;
+}
+
+.float-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 40rpx;
+  width: 110rpx;
+  height: 110rpx;
+  background: #07C160;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8rpx 30rpx rgba(7, 193, 96, 0.4);
+  z-index: 100;
+  color: #FFFFFF;
+  font-size: 60rpx;
+  font-weight: 300;
+}
+
+.float-btn-hover {
+  transform: scale(0.9);
+  background: #06AD56;
+}

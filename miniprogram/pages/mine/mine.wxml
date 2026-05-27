@@ -1,0 +1,96 @@
+<view class="container">
+  <!-- 头部用户信息 -->
+  <view class="user-header flex-row align-center" bindtap="{{!hasUserInfo ? 'login' : ''}}">
+    <view class="avatar-box">
+      <image class="avatar" src="{{hasUserInfo ? userInfo.avatarUrl : '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    </view>
+    <view class="user-info flex-col">
+      <text class="nickname">{{hasUserInfo ? userInfo.nickname : '点击登录'}}</text>
+      <text class="desc">{{hasUserInfo ? '欢迎回来，开始记账吧' : '登录后才能使用全部功能'}}</text>
+    </view>
+    <view class="arrow-right-white"></view>
+  </view>
+
+  <!-- 未登录提示区域 -->
+  <view wx:if="{{!hasUserInfo}}" class="login-tip card flex-col align-center">
+    <text style="font-size: 40rpx; margin-bottom: 20rpx;">🔒</text>
+    <text style="font-size: 30rpx; color: #333; font-weight: bold; margin-bottom: 16rpx;">您尚未登录</text>
+    <text style="font-size: 26rpx; color: #999; margin-bottom: 30rpx; text-align: center;">登录后可使用记账、统计、预算等全部功能，数据将安全保存在云端</text>
+    <button class="login-btn" bindtap="login" style="width: 60%; background: #07C160; color: #fff; border-radius: 40rpx; font-size: 30rpx;">立即登录</button>
+  </view>
+
+  <!-- 财务概览卡片（仅登录后显示） -->
+  <view wx:if="{{hasUserInfo}}" class="finance-card card">
+    <view class="finance-header flex-row justify-between align-center">
+      <text class="title">资产概览</text>
+      <text class="btn-hide" bindtap="toggleAmount">{{showAmount ? '隐藏金额' : '显示金额'}}</text>
+    </view>
+    <view class="finance-data flex-row justify-between margin-top">
+      <view class="data-item flex-col">
+        <text class="label text-secondary">总资产</text>
+        <text class="amount">{{showAmount ? assets.total : '****'}}</text>
+      </view>
+      <view class="divider-v"></view>
+      <view class="data-item flex-col">
+        <text class="label text-secondary">总负债</text>
+        <text class="amount">{{showAmount ? assets.liabilities : '****'}}</text>
+      </view>
+      <view class="divider-v"></view>
+      <view class="data-item flex-col">
+        <text class="label text-secondary">净资产</text>
+        <text class="amount text-success">{{showAmount ? assets.net : '****'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表（需要登录的功能加拦截） -->
+  <view class="menu-list card">
+    <view class="menu-item flex-row justify-between align-center" bindtap="navToCategory">
+      <view class="flex-row align-center">
+        <view class="menu-icon icon-bill"></view>
+        <text class="menu-text">分类管理</text>
+      </view>
+      <view class="arrow-right"></view>
+    </view>
+
+    <view class="menu-item flex-row justify-between align-center" bindtap="navToAA">
+      <view class="flex-row align-center">
+        <view class="menu-icon icon-aa"></view>
+        <text class="menu-text">AA聚餐 / 群记账</text>
+      </view>
+      <view class="arrow-right"></view>
+    </view>
+
+    <view class="menu-item flex-row justify-between align-center" bindtap="navToExport">
+      <view class="flex-row align-center">
+        <view class="menu-icon icon-export"></view>
+        <text class="menu-text">导出数据</text>
+      </view>
+      <view class="arrow-right"></view>
+    </view>
+
+    <view class="menu-item flex-row justify-between align-center" bindtap="navToHelp">
+      <view class="flex-row align-center">
+        <view class="menu-icon icon-help"></view>
+        <text class="menu-text">帮助与反馈</text>
+      </view>
+      <view class="arrow-right"></view>
+    </view>
+
+    <view class="menu-item flex-row justify-between align-center" bindtap="navToAbout">
+      <view class="flex-row align-center">
+        <view class="menu-icon icon-about"></view>
+        <text class="menu-text">关于轻账</text>
+      </view>
+      <view class="arrow-right"></view>
+    </view>
+
+    <view class="menu-item flex-row justify-between align-center" bindtap="navToSettings">
+      <view class="flex-row align-center">
+        <view class="menu-icon icon-setting"></view>
+        <text class="menu-text">设置</text>
+      </view>
+      <view class="arrow-right"></view>
+    </view>
+  </view>
+</view>

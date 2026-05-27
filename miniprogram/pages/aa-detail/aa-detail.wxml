@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 顶部详情概览 -->
+  <view class="header-section flex-col align-center justify-center">
+    <view class="aa-icon">
+      <text>🍱</text>
+    </view>
+    <text class="title">AA 结算详情</text>
+    <text class="amount">¥ {{record.totalAmountStr}}</text>
+    <view class="status-tag {{record.status === 'settled' ? 'bg-success' : 'bg-warning'}}">
+      {{record.status === 'settled' ? '已结算' : '待处理'}}
+    </view>
+  </view>
+
+  <!-- 结算明细列表 -->
+  <view class="card detail-card">
+    <view class="section-header flex-row justify-between align-center">
+      <text class="section-title">分摊详情</text>
+      <text class="mode-text">{{record.splitMode === 'equal' ? '按人头平分' : '按自定义金额'}}</text>
+    </view>
+    
+    <view class="member-list">
+      <block wx:for="{{record.members}}" wx:key="index">
+        <view class="member-item flex-row justify-between align-center">
+          <view class="flex-row align-center">
+            <view class="member-avatar">{{item.name[0]}}</view>
+            <text class="member-name">{{item.name}}</text>
+          </view>
+          <text class="member-share">¥ {{item.share}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="card info-card">
+    <view class="info-item flex-row justify-between">
+      <text class="label">日期</text>
+      <text class="value">{{record.dateStr}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="info-item flex-row justify-between">
+      <text class="label">参与人数</text>
+      <text class="value">{{record.members.length}} 人</text>
+    </view>
+    <view class="divider"></view>
+    <view class="info-item flex-row justify-between">
+      <text class="label">创建时间</text>
+      <text class="value">{{record.createTimeStr}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-btns">
+    <button class="btn-delete" bindtap="deleteRecord">删除此记录</button>
+  </view>
+</view>

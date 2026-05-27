@@ -1,0 +1,186 @@
+.report-header {
+  background: linear-gradient(180deg, #07C160 0%, #09D66A 100%);
+  padding: 60rpx 40rpx 100rpx;
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.date-selector {
+  justify-content: center;
+  margin-bottom: 40rpx;
+  background: rgba(255, 255, 255, 0.15);
+  display: inline-flex;
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+}
+
+.current-date {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.triangle-down {
+  width: 0;
+  height: 0;
+  border-left: 8rpx solid transparent;
+  border-right: 8rpx solid transparent;
+  border-top: 10rpx solid #FFFFFF;
+  margin-left: 12rpx;
+}
+
+.score-card {
+  margin-top: 20rpx;
+}
+
+.score-title {
+  font-size: 26rpx;
+  opacity: 0.9;
+  margin-bottom: 20rpx;
+}
+
+.score-value {
+  font-size: 120rpx;
+  font-weight: bold;
+  font-family: 'DIN Alternate', sans-serif;
+  line-height: 1;
+  margin-bottom: 20rpx;
+}
+
+.score-desc {
+  font-size: 28rpx;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6rpx 24rpx;
+  border-radius: 20rpx;
+}
+
+/* 概览卡片 */
+.summary-card {
+  margin-top: -60rpx;
+  padding: 40rpx 20rpx;
+  z-index: 10;
+  position: relative;
+}
+
+.summary-item {
+  flex: 1;
+}
+
+.label {
+  font-size: 24rpx;
+  color: #888888;
+  margin-bottom: 12rpx;
+}
+
+.value {
+  font-size: 32rpx;
+  font-weight: bold;
+  font-family: 'DIN Alternate', sans-serif;
+}
+
+.divider-v {
+  width: 2rpx;
+  height: 40rpx;
+  background: #F0F2F5;
+  margin-top: 20rpx;
+}
+
+/* 章节通用样式 */
+.section-header {
+  margin-bottom: 30rpx;
+}
+
+.section-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
+}
+
+.icon-analysis { background-color: #07C160; }
+.icon-suggestion { background-color: #FF9F00; }
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+/* 分析卡片 */
+.analysis-item {
+  display: flex;
+  margin-bottom: 24rpx;
+}
+
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  margin-top: 14rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.analysis-text {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #555555;
+}
+
+.highlight {
+  font-weight: bold;
+  color: #333333;
+}
+
+.bg-success { background-color: #07C160; }
+.bg-warning { background-color: #FF9F00; }
+.bg-danger { background-color: #FF4D4F; }
+.bg-primary { background-color: #00B5FF; }
+
+/* 建议卡片 */
+.suggestion-item {
+  margin-bottom: 30rpx;
+  background: #F9FAFB;
+  padding: 24rpx;
+  border-radius: 16rpx;
+}
+
+.tip-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.tip-content {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* 底部按钮 */
+.bottom-btns {
+  padding: 40rpx 30rpx 80rpx;
+}
+
+.btn-share, .btn-save {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  margin: 0 10rpx;
+}
+
+.btn-share {
+  background: #07C160;
+  color: #FFFFFF;
+  box-shadow: 0 8rpx 20rpx rgba(7, 193, 96, 0.2);
+}
+
+.btn-save {
+  background: #FFFFFF;
+  color: #07C160;
+  border: 2rpx solid #07C160;
+}

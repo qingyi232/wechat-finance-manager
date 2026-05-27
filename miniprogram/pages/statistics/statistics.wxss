@@ -1,0 +1,215 @@
+/* 顶部导航与切换 */
+.header-box {
+  background: #07C160;
+  padding: 20rpx 40rpx 40rpx 40rpx;
+  color: #FFFFFF;
+}
+
+.title-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  display: none; /* 隐藏自定义标题，因为有了系统导航栏 */
+}
+
+.month-filter {
+  font-size: 24rpx;
+  opacity: 0.9;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  display: inline-flex;
+}
+
+.triangle-down-mini {
+  width: 0;
+  height: 0;
+  border-left: 6rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-top: 8rpx solid #FFFFFF;
+  margin-left: 8rpx;
+  margin-top: 4rpx;
+}
+
+.tab-box {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 40rpx;
+  padding: 6rpx;
+  width: 40%;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx 0;
+  border-radius: 34rpx;
+  font-size: 28rpx;
+}
+
+.tab.active {
+  background: #FFFFFF;
+  color: #07C160;
+  font-weight: bold;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 图表区域 */
+.chart-card {
+  margin-top: -30rpx; /* 向上悬浮 */
+  position: relative;
+  z-index: 10;
+}
+
+.chart-header {
+  margin-bottom: 40rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #F0F0F0;
+}
+
+.chart-title {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.btn-report {
+  font-size: 24rpx;
+  background: rgba(7, 193, 96, 0.05);
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+}
+
+.chart-placeholder {
+  height: 300rpx;
+}
+
+.pie-chart {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  background: #F0F0F0;
+  border: 12rpx solid #FFFFFF;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+/* 环形中心白色区域 */
+.pie-chart::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100rpx;
+  height: 100rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+}
+
+.margin-top {
+  margin-top: 20rpx;
+}
+
+/* 图例 */
+.legend-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20rpx 0 10rpx;
+  border-top: 1rpx solid #F5F5F5;
+  margin-top: 20rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin: 8rpx 20rpx;
+}
+
+.legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+  flex-shrink: 0;
+}
+
+.legend-name {
+  font-size: 24rpx;
+  color: #666666;
+  margin-right: 6rpx;
+}
+
+.legend-percent {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 排行榜 */
+.rank-card {
+  margin-top: 24rpx;
+}
+
+.rank-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.rank-item {
+  margin-bottom: 30rpx;
+  padding: 10rpx;
+  border-radius: 12rpx;
+  transition: background-color 0.2s;
+}
+
+.rank-item:active {
+  background-color: #F7F8FA;
+}
+
+.rank-icon {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 16rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28rpx;
+  margin-right: 24rpx;
+}
+
+.rank-1 { background-color: #FFB800; }
+.rank-2 { background-color: #C0C4CC; }
+.rank-3 { background-color: #CD7F32; }
+
+.rank-info {
+  flex: 1;
+  border-bottom: 2rpx solid #F7F8FA;
+  padding-bottom: 20rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #333333;
+  width: 160rpx;
+}
+
+.item-percent {
+  font-size: 24rpx;
+  flex: 1;
+  text-align: right;
+  padding-right: 20rpx;
+}
+
+.item-amount {
+  font-size: 30rpx;
+  font-family: 'DIN Alternate', sans-serif;
+  font-weight: 500;
+}

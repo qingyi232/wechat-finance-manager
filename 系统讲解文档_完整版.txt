@@ -1,0 +1,1234 @@
+「轻账」微信小程序个人财务管理系统 - 完整代码讲解与系统说明文档
+
+【文档用途】本文档面向答辩讲解场景，逐模块、逐文件讲解系统全部代码的作用、实现原理与对应的界面功能，涵盖前端页面、后端云函数、数据库设计三大部分。客户可直接阅读本文档理解整个系统的运作方式，无需额外口头讲解。
+
+
+目录
+
+第一章 项目总览与技术架构
+  1.1 项目简介
+  1.2 技术栈说明
+  1.3 项目目录结构
+  1.4 系统架构图
+
+第二章 全局配置文件详解
+  2.1 app.js - 应用入口与全局状态管理
+  2.2 app.json - 页面路由与TabBar配置
+
+第三章 数据库设计详解
+  3.1 数据库总览(5个集合)
+  3.2 Bills集合(账单明细)
+  3.3 Categories集合(分类配置)
+  3.4 Budgets集合(预算管理)
+  3.5 AARecords集合(AA分账)
+  3.6 Users集合(用户信息)
+
+第四章 云函数(后端)完整讲解
+  4.1 login - 用户登录与注册
+  4.2 initCategories - 初始化默认分类
+  4.3 getCategories - 获取分类列表
+  4.4 addCategory - 新增/编辑自定义分类
+  4.5 deleteCategory - 删除自定义分类
+  4.6 addBill - 新增账单
+  4.7 getBills - 获取账单列表
+  4.8 getBillDetail - 获取账单详情
+  4.9 updateBill - 修改账单
+  4.10 deleteBill - 删除账单
+  4.11 searchBills - 搜索账单
+  4.12 getStatistics - 统计数据聚合
+  4.13 getBudget - 获取预算
+  4.14 updateBudget - 设置/更新预算
+  4.15 saveAARecord - 保存AA分账记录
+  4.16 getAARecords - 获取AA记录列表
+  4.17 getAADetail - 获取AA记录详情
+  4.18 deleteAARecord - 删除AA记录
+  4.19 exportBills - 导出账单为CSV
+
+第五章 前端页面完整讲解
+  5.1 首页(明细) - pages/index/index
+  5.2 记账页 - pages/record/record
+  5.3 账单详情页 - pages/detail/detail
+  5.4 搜索页 - pages/search/search
+  5.5 统计页 - pages/statistics/statistics
+  5.6 财务报告页 - pages/report/report
+  5.7 预算查看页 - pages/budget/budget
+  5.8 预算设置页 - pages/budget-set/budget-set
+  5.9 分类管理页 - pages/category-manage/category-manage
+  5.10 新增/编辑分类页 - pages/category-add/category-add
+  5.11 我的页面 - pages/mine/mine
+  5.12 AA分账列表页 - pages/aa-list/aa-list
+  5.13 AA分账创建页 - pages/aa-record/aa-record
+  5.14 AA分账详情页 - pages/aa-detail/aa-detail
+  5.15 数据导出页 - pages/export/export
+  5.16 系统设置页 - pages/settings/settings
+  5.17 帮助与反馈页 - pages/help/help
+  5.18 关于轻账页 - pages/about/about
+
+第六章 系统使用指南(操作流程)
+  6.1 首次使用与登录
+  6.2 日常记账操作
+  6.3 查看明细与搜索
+  6.4 统计分析与财务报告
+  6.5 预算管理
+  6.6 分类管理
+  6.7 AA聚餐分账
+  6.8 数据导出
+  6.9 系统设置与退出登录
+
+
+========== 第一章 项目总览与技术架构 ==========
+
+1.1 项目简介
+
+「轻账」是一款基于微信小程序的个人财务管理系统。用户无需下载安装任何App，在微信中搜索或扫码即可使用。系统提供收支记账、分类管理、预算控制、统计分析、智能财务报告、AA聚餐分账、数据导出等完整功能，覆盖个人日常财务管理的全部核心场景。
+
+系统采用「前端+云开发」的全栈架构，前端使用微信小程序原生框架开发，后端完全依托微信云开发平台(云数据库+云函数+云存储)，无需自建服务器，实现了零运维、弹性伸缩的轻量化部署。
+
+
+1.2 技术栈说明
+
+前端框架: 微信小程序原生(WXML + WXSS + JavaScript + JSON)
+可视化技术: CSS3 conic-gradient环形渐变 + Canvas 2D
+后端服务: 微信云开发 - 云函数(Node.js + wx-server-sdk)
+数据库: 微信云开发数据库(JSON文档型，兼容MongoDB语法)
+文件存储: 微信云存储(对象存储，用于导出文件等)
+开发工具: 微信开发者工具
+运行环境: 微信客户端(iOS/Android)
+
+
+1.3 项目目录结构
+
+miniprogram/                    -- 小程序前端代码
+  app.js                        -- 应用入口，全局状态与登录管理
+  app.json                      -- 页面路由、TabBar、窗口配置
+  app.wxss                      -- 全局样式
+  images/                       -- 图标资源(TabBar图标等)
+  pages/                        -- 所有页面(共18个)
+    index/                      -- 首页(明细列表)
+    record/                     -- 记账页(新增/编辑账单)
+    detail/                     -- 账单详情页
+    search/                     -- 搜索页
+    statistics/                 -- 统计页(环形图)
+    report/                     -- 财务报告页
+    budget/                     -- 预算查看页
+    budget-set/                 -- 预算设置页
+    category-manage/            -- 分类管理页
+    category-add/               -- 新增/编辑分类页
+    mine/                       -- 我的页面(登录、资产概览、功能入口)
+    aa-list/                    -- AA分账列表页
+    aa-record/                  -- AA分账创建页
+    aa-detail/                  -- AA分账详情页
+    export/                     -- 数据导出页
+    settings/                   -- 系统设置页
+    help/                       -- 帮助与反馈页
+    about/                      -- 关于轻账页
+
+cloudfunctions/                 -- 云函数(后端逻辑，共19个)
+  login/                        -- 用户登录/注册
+  initCategories/               -- 初始化默认分类
+  getCategories/                -- 获取分类列表
+  addCategory/                  -- 新增/编辑分类
+  deleteCategory/               -- 删除分类
+  addBill/                      -- 新增账单
+  getBills/                     -- 获取账单列表
+  getBillDetail/                -- 获取账单详情
+  updateBill/                   -- 修改账单
+  deleteBill/                   -- 删除账单
+  searchBills/                  -- 搜索账单
+  getStatistics/                -- 统计聚合
+  getBudget/                    -- 获取预算
+  updateBudget/                 -- 设置/更新预算
+  saveAARecord/                 -- 保存AA记录
+  getAARecords/                 -- 获取AA列表
+  getAADetail/                  -- 获取AA详情
+  deleteAARecord/               -- 删除AA记录
+  exportBills/                  -- 导出账单CSV
+
+database/                       -- 数据库初始数据
+  Categories.json               -- 默认分类数据
+db_design.md                    -- 数据库设计文档
+
+
+1.4 系统架构图
+
+用户(微信客户端)
+       |
+       v
+前端表现层(miniprogram/)
+  WXML页面结构 + WXSS样式 + JavaScript逻辑
+  18个页面 + 自定义组件 + conic-gradient可视化
+       |  wx.cloud.callFunction()
+       v
+业务逻辑层(cloudfunctions/)
+  19个云函数(Node.js + wx-server-sdk)
+  鉴权、数据校验、聚合统计、文件生成
+       |                    |
+       v                    v
+  云数据库(5个集合)     云存储(文件托管)
+  Bills/Categories/     导出的CSV文件等
+  Budgets/AARecords/    按用户OpenID隔离存储
+  Users
+
+数据隔离机制: 所有数据通过微信OpenID绑定用户，每个用户只能访问自己的数据，云函数中通过 cloud.getWXContext().OPENID 校验。
+
+
+========== 第二章 全局配置文件详解 ==========
+
+2.1 app.js - 应用入口与全局状态管理
+
+【文件位置】miniprogram/app.js
+【对应界面】无独立界面，是整个小程序的启动入口，所有页面共享其全局方法。
+
+代码逐段讲解:
+
+(1) onLaunch - 小程序启动时执行
+  调用 wx.cloud.init() 初始化云开发环境，传入环境ID 'cloud1-1g34p5wc31e41bd6'，开启traceUser用于记录用户访问。
+  调用 this.initSystemData() 初始化默认分类数据。
+  从本地缓存 wx.getStorageSync('userInfo') 恢复登录状态，设置 globalData.userInfo 和 globalData.isLoggedIn。
+  【意义】保证每次打开小程序时云环境就绪、分类数据存在、登录态可恢复。
+
+(2) initSystemData() - 初始化系统数据
+  调用云函数 initCategories，确保用户拥有默认的收支分类。
+  【意义】新用户首次使用时自动创建餐饮、交通、购物等11个默认分类。
+
+(3) checkLogin() - 检查登录状态
+  返回 this.globalData.isLoggedIn 布尔值。
+  【意义】各页面在onShow中调用此方法判断是否已登录，未登录则拦截。
+
+(4) requireLogin(callback) - 要求登录
+  已登录: 直接执行回调。
+  未登录: 弹出模态框「请先登录」，用户点击「去登录」后跳转到「我的」页面(mine)，引导微信授权。
+  【意义】这是系统的统一登录拦截机制，所有需要登录的功能都通过此方法守卫。
+  【对应界面】弹出的模态对话框，包含「去登录」和「取消」两个按钮。
+
+(5) setLoginState(userInfo) - 设置登录状态
+  将用户信息存入globalData和本地缓存 wx.setStorageSync。
+  【意义】登录成功后持久化用户信息，下次打开小程序无需重新登录。
+
+(6) clearLoginState() - 清除登录状态
+  清空globalData和本地缓存。
+  【意义】退出登录时调用，确保用户数据安全。
+
+(7) call(name, data) - 封装云函数调用
+  统一封装 wx.cloud.callFunction，方便全局使用。
+  【意义】简化代码，后续可在此处统一添加日志、错误处理等逻辑。
+
+
+2.2 app.json - 页面路由与TabBar配置
+
+【文件位置】miniprogram/app.json
+【对应界面】决定了小程序底部TabBar的5个标签页和所有页面的注册。
+
+(1) pages数组 - 注册了18个页面路径
+  第一个路径 "pages/index/index" 是小程序的默认启动页(首页/明细)。
+  所有页面必须在此注册才能被访问。
+
+(2) window配置
+  navigationBarBackgroundColor: "#07C160" - 导航栏背景色(微信绿)
+  navigationBarTitleText: "轻账" - 默认标题
+  navigationBarTextStyle: "white" - 标题文字白色
+
+(3) tabBar配置 - 底部5个标签页
+  第1个: 明细 -> pages/index/index
+  第2个: 统计 -> pages/statistics/statistics
+  第3个: 记账 -> pages/record/record
+  第4个: 预算 -> pages/budget/budget
+  第5个: 我的 -> pages/mine/mine
+  每个标签有未选中图标和选中图标。选中颜色#07C160(微信绿)，未选中#999999(灰色)。
+  【对应界面】小程序底部始终显示的5个导航标签。
+
+
+========== 第三章 数据库设计详解 ==========
+
+【总体说明】
+系统使用微信云开发数据库，这是一种JSON文档型数据库(兼容MongoDB语法)。共设计了5个集合(相当于关系数据库中的「表」)，所有数据通过_openid字段与微信用户绑定，实现天然的数据隔离——每个用户只能看到自己的数据。
+
+3.1 数据库总览
+
+Bills       - 存储每一笔收入、支出记录(系统最核心的数据)
+Categories  - 存储收支分类(系统默认+用户自定义)
+Budgets     - 存储用户的月度预算设置
+AARecords   - 存储AA聚餐分账记录
+Users       - 存储用户基本信息(昵称、头像等)
+
+
+3.2 Bills集合(账单明细)
+
+【作用】系统最核心的集合，每一笔记账都会在此创建一条文档。
+【字段说明】
+  _id        : String   自动生成的文档唯一标识
+  _openid    : String   用户的微信OpenID(自动写入，用于数据隔离)
+  amount     : Number   金额(如25.50)
+  type       : String   类型，取值 'expense'(支出) / 'income'(收入)
+  category   : String   分类ID(如'food'、'transport'，关联Categories)
+  date       : Date     记录日期(用户选择的日期)
+  remark     : String   备注信息(如「午餐外卖」)
+  createTime : Date     创建时间(服务端时间戳)
+  updateTime : Date     更新时间(服务端时间戳)
+
+【关联关系】
+  category字段关联Categories集合的id字段。
+  _openid字段关联Users集合的_openid字段。
+
+
+3.3 Categories集合(分类配置)
+
+【作用】存储收支分类信息，包括系统预置的11个默认分类和用户自定义分类。
+【字段说明】
+  _id        : String   文档唯一标识
+  _openid    : String   用户OpenID(系统默认分类也绑定到用户)
+  id         : String   分类业务ID(如'food'、'salary')
+  name       : String   分类名称(如「餐饮」「工资」)
+  icon       : String   图标(Emoji，如食物用面条图标、工资用钱袋图标)
+  color      : String   颜色标识(如'bg-food'，前端映射为具体色值)
+  type       : String   类型 'expense' 或 'income'
+  isDefault  : Boolean  是否为系统默认分类(默认分类不可删除)
+  createTime : Date     创建时间
+
+【默认分类列表(共11个)】
+  支出类(8个): 餐饮、交通、购物、居住、娱乐、医疗、教育、转出
+  收入类(3个): 工资、奖金、转入
+
+
+3.4 Budgets集合(预算管理)
+
+【作用】存储用户按月设定的总预算和各分类子预算。
+【字段说明】
+  _id             : String   文档唯一标识
+  _openid         : String   用户OpenID
+  month           : String   预算月份(格式'2026-02')
+  totalAmount     : Number   总预算金额
+  categoryBudgets : Array    分类预算数组，每个元素包含:
+                             categoryId: String(分类ID)
+                             amount: Number(该分类预算金额)
+  createTime      : Date     创建时间
+  updateTime      : Date     更新时间
+
+【设计要点】每个用户每月只有一条预算文档，通过month+_openid唯一确定。
+
+
+3.5 AARecords集合(AA分账)
+
+【作用】存储AA聚餐分账的完整记录。
+【字段说明】
+  _id         : String   文档唯一标识
+  _openid     : String   发起人的OpenID
+  totalAmount : Number   总金额
+  members     : Array    参与成员数组，每个元素包含:
+                         name: String(成员名称)
+                         share: String(应分摊金额)
+  splitMode   : String   分摊方式 'equal'(均分) / 'custom'(自定义)
+  date        : Date     分账日期
+  status      : String   状态 'settled'(已结算) / 'pending'(待结算)
+  createTime  : Date     创建时间
+  updateTime  : Date     更新时间
+
+
+3.6 Users集合(用户信息)
+
+【作用】存储用户的基本信息，在用户首次登录时创建。
+【字段说明】
+  _id              : String   文档唯一标识
+  _openid          : String   微信OpenID
+  nickname         : String   用户昵称
+  avatarUrl        : String   头像URL
+  totalAssets      : Number   总资产(预留字段)
+  totalLiabilities : Number   总负债(预留字段)
+  createTime       : Date     注册时间
+  updateTime       : Date     最后更新时间
+
+
+========== 第四章 云函数(后端)完整讲解 ==========
+
+【总体说明】
+所有云函数位于cloudfunctions/目录下，每个云函数是一个独立的Node.js项目，包含index.js(入口文件)和package.json(依赖配置)。每个云函数都使用wx-server-sdk，通过cloud.getWXContext().OPENID获取当前用户身份，确保数据安全隔离。前端通过wx.cloud.callFunction({ name, data })调用云函数。
+
+
+4.1 login - 用户登录与注册
+
+【文件】cloudfunctions/login/index.js
+【调用时机】用户在「我的」页面点击登录按钮，授权微信头像和昵称后调用。
+【对应界面】我的页面(mine)的「登录」按钮。
+
+【核心逻辑】
+  1. 获取当前用户的OPENID。
+  2. 查询Users集合中是否已存在该用户:
+     已存在 -> 更新昵称和头像(update)，返回用户信息。
+     不存在 -> 创建新用户文档(add)，初始化totalAssets=0等字段。
+  3. 返回 { success: true, data: 用户信息 }。
+
+【代码关键点】
+  const userRes = await db.collection('Users').where({ _openid: OPENID }).get()
+  if (userRes.data.length > 0) {
+    // 老用户: 更新信息
+    await db.collection('Users').doc(userRes.data[0]._id).update(...)
+  } else {
+    // 新用户: 创建记录
+    await db.collection('Users').add(...)
+  }
+
+【意义】实现了「有则更新、无则创建」的登录/注册一体化逻辑，用户无需手动注册。
+
+
+4.2 initCategories - 初始化默认分类
+
+【文件】cloudfunctions/initCategories/index.js
+【调用时机】小程序启动时由app.js的onLaunch自动调用。
+【对应界面】无直接界面，但影响记账页、分类管理页的分类列表。
+
+【核心逻辑】
+  1. 定义11个默认分类(8个支出+3个收入)，每个包含id、name、icon、color、type、isDefault字段。
+  2. 查询当前用户是否已有分类数据:
+     无数据 -> 批量插入全部11个默认分类。
+     有数据 -> 逐个检查，补充缺失的分类，更新已有分类的图标。
+  3. 返回初始化状态。
+
+【代码关键点】
+  for (const cat of defaultCategories) {
+    const existing = data.find(d => d.id === cat.id)
+    if (existing) {
+      if (existing.icon !== cat.icon) { await ...update({ data: { icon: cat.icon } }) }
+    } else {
+      await db.collection('Categories').add({ data: { ...cat, _openid, createTime } })
+    }
+  }
+
+【意义】保证每个用户都有完整的默认分类体系，且支持后续版本升级时自动补充新分类。
+
+
+4.3 getCategories - 获取分类列表
+
+【文件】cloudfunctions/getCategories/index.js
+【调用时机】记账页、统计页、预算页等多个页面加载时调用。
+【对应界面】记账页的分类选择区域、分类管理页的列表。
+
+【核心逻辑】
+  使用or查询，同时获取系统默认分类和该用户的自定义分类:
+  db.collection('Categories').where(_.or([
+    { isDefault: true, type },
+    { _openid: wxContext.OPENID, type }
+  ])).orderBy('createTime', 'asc').get()
+
+【参数】type: 'expense'或'income'，按收支类型筛选。
+【意义】合并展示默认分类和用户自定义分类，按创建时间排序。
+
+
+4.4 addCategory - 新增/编辑自定义分类
+
+【文件】cloudfunctions/addCategory/index.js
+【调用时机】用户在「新增分类」或「编辑分类」页面点击保存时调用。
+【对应界面】分类新增/编辑页(category-add)。
+
+【核心逻辑】
+  如果传入isEdit=true和id -> 执行更新操作(update)。
+  否则 -> 执行新增操作(add)，isDefault设为false。
+
+【意义】一个云函数同时处理新增和编辑两种场景，减少云函数数量。
+
+
+4.5 deleteCategory - 删除自定义分类
+
+【文件】cloudfunctions/deleteCategory/index.js
+【调用时机】用户在分类管理页面点击删除按钮时调用。
+【对应界面】分类管理页(category-manage)的删除操作。
+
+【核心逻辑】
+  只能删除非默认的自定义分类(isDefault: false)，且必须是当前用户的:
+  db.collection('Categories').where({ _id: id, _openid, isDefault: false }).remove()
+
+【意义】保护系统默认分类不被误删，确保基础分类体系完整。
+
+
+4.6 addBill - 新增账单
+
+【文件】cloudfunctions/addBill/index.js
+【调用时机】用户在记账页填写完信息点击保存时调用(新增模式)。
+【对应界面】记账页(record)的保存按钮。
+
+【核心逻辑】
+  将前端传来的amount、type、category、date、remark写入Bills集合:
+  db.collection('Bills').add({
+    data: {
+      _openid: wxContext.OPENID,
+      amount: parseFloat(amount),
+      type, category,
+      date: new Date(date),
+      remark,
+      createTime: db.serverDate(),
+      updateTime: db.serverDate()
+    }
+  })
+
+【意义】这是系统最核心的写入操作，每一笔记账都通过此函数入库。
+
+
+4.7 getBills - 获取账单列表
+
+【文件】cloudfunctions/getBills/index.js
+【调用时机】首页(明细页)加载时、切换月份时调用。
+【对应界面】首页(index)的账单列表。
+
+【核心逻辑】
+  1. 根据传入的month(如'2026-02')计算月初和月末日期范围。
+  2. 查询当前用户在该月份内的所有账单，按日期倒序排列:
+     db.collection('Bills').where({
+       _openid, date: _.gte(start).and(_.lt(end))
+     }).orderBy('date', 'desc').orderBy('createTime', 'desc').get()
+
+【意义】支持按月查看账单明细，是首页数据的核心来源。
+
+
+4.8 getBillDetail - 获取账单详情
+
+【文件】cloudfunctions/getBillDetail/index.js
+【调用时机】用户点击某条账单进入详情页时调用。
+【对应界面】账单详情页(detail)。
+
+【核心逻辑】
+  根据账单ID和用户OPENID查询单条记录:
+  db.collection('Bills').where({ _id: id, _openid }).get()
+  返回 { success: true, data: 账单数据 } 或 { success: false }。
+
+【意义】双重校验(ID+OPENID)，防止用户查看他人账单。
+
+
+4.9 updateBill - 修改账单
+
+【文件】cloudfunctions/updateBill/index.js
+【调用时机】用户在记账页编辑已有账单后点击保存时调用。
+【对应界面】记账页(record)的编辑模式。
+
+【核心逻辑】
+  根据ID和OPENID定位账单，更新amount、type、category、date、remark:
+  db.collection('Bills').where({ _id: id, _openid }).update({
+    data: { amount, type, category, date: new Date(date), remark, updateTime }
+  })
+
+【意义】支持账单的修改功能，where条件确保只能修改自己的账单。
+
+
+4.10 deleteBill - 删除账单
+
+【文件】cloudfunctions/deleteBill/index.js
+【调用时机】用户在首页滑动删除或详情页点击删除时调用。
+【对应界面】首页(index)的滑动删除、详情页(detail)的删除按钮。
+
+【核心逻辑】
+  db.collection('Bills').where({ _id: id, _openid }).remove()
+
+【意义】安全删除，只能删除自己的账单。
+
+
+4.11 searchBills - 搜索账单
+
+【文件】cloudfunctions/searchBills/index.js
+【调用时机】用户在搜索页输入关键词或设置筛选条件时调用。
+【对应界面】搜索页(search)。
+
+【核心逻辑】
+  支持三种筛选条件的组合:
+  keyword -> 使用正则表达式模糊匹配备注字段:
+    where.remark = db.RegExp({ regexp: keyword, options: 'i' })
+  month -> 按月份日期范围筛选。
+  type -> 按收支类型筛选。
+  最终按日期倒序返回结果。
+
+【意义】提供灵活的多条件组合搜索能力，帮助用户快速找到历史账单。
+
+
+4.12 getStatistics - 统计数据聚合
+
+【文件】cloudfunctions/getStatistics/index.js
+【调用时机】统计页、预算页、财务报告页加载时调用。
+【对应界面】统计页(statistics)的环形图、预算页的使用进度。
+
+【核心逻辑】
+  使用云数据库的聚合管道(aggregate)按分类分组求和:
+  db.collection('Bills').aggregate()
+    .match({ _openid, type, date: 日期范围 })
+    .group({ _id: '$category', totalAmount: $.sum('$amount') })
+    .sort({ totalAmount: -1 })
+    .end()
+
+  返回格式: { list: [{ _id: '分类ID', totalAmount: 金额 }, ...] }
+
+【意义】这是统计功能的核心，聚合管道在服务端完成计算，性能高效。结果按金额降序排列，最大支出分类排在最前面。
+
+
+4.13 getBudget - 获取预算
+
+【文件】cloudfunctions/getBudget/index.js
+【调用时机】预算查看页、预算设置页、记账后预算预警检查时调用。
+【对应界面】预算页(budget)的预算进度展示。
+
+【核心逻辑】
+  根据month和_openid查询预算文档:
+  找到 -> 返回该文档(含totalAmount和categoryBudgets)。
+  未找到 -> 返回默认结构 { month, totalAmount: 0, categoryBudgets: [] }。
+
+【意义】即使用户未设置预算也不会报错，返回默认空结构。
+
+
+4.14 updateBudget - 设置/更新预算
+
+【文件】cloudfunctions/updateBudget/index.js
+【调用时机】用户在预算设置页点击保存时调用。
+【对应界面】预算设置页(budget-set)的保存按钮。
+
+【核心逻辑】
+  1. 查询该月是否已有预算文档。
+  2. 已有 -> 更新totalAmount和categoryBudgets。
+  3. 没有 -> 新增预算文档。
+
+【意义】「有则更新、无则创建」的upsert逻辑，确保每月只有一条预算记录。
+
+
+4.15 saveAARecord - 保存AA分账记录
+
+【文件】cloudfunctions/saveAARecord/index.js
+【调用时机】用户在AA分账创建页点击保存时调用。
+【对应界面】AA分账创建页(aa-record)的保存按钮。
+
+【核心逻辑】
+  将totalAmount、members数组、splitMode、date写入AARecords集合:
+  db.collection('AARecords').add({
+    data: { _openid, totalAmount, members, splitMode, date, status: 'settled', ... }
+  })
+
+【意义】记录一次完整的AA分账活动，包含所有参与人和分摊金额。
+
+
+4.16 getAARecords - 获取AA记录列表
+
+【文件】cloudfunctions/getAARecords/index.js
+【调用时机】AA分账列表页加载时调用。
+【对应界面】AA分账列表页(aa-list)。
+
+【核心逻辑】
+  支持分页查询，每页10条，按日期倒序:
+  db.collection('AARecords').where({ _openid })
+    .orderBy('date', 'desc').skip((page-1)*pageSize).limit(pageSize).get()
+
+【意义】分页加载避免一次性拉取过多数据，提升性能。
+
+
+4.17 getAADetail - 获取AA记录详情
+
+【文件】cloudfunctions/getAADetail/index.js
+【调用时机】用户点击某条AA记录查看详情时调用。
+【对应界面】AA分账详情页(aa-detail)。
+
+【核心逻辑】
+  根据ID和OPENID查询单条AA记录，返回完整的成员分摊信息。
+
+
+4.18 deleteAARecord - 删除AA记录
+
+【文件】cloudfunctions/deleteAARecord/index.js
+【调用时机】用户在AA列表或详情页点击删除时调用。
+【对应界面】AA列表页和详情页的删除操作。
+
+【核心逻辑】
+  db.collection('AARecords').where({ _id: id, _openid }).remove()
+
+
+4.19 exportBills - 导出账单为CSV
+
+【文件】cloudfunctions/exportBills/index.js
+【调用时机】用户在数据导出页点击「开始导出」时调用。
+【对应界面】数据导出页(export)。
+
+【核心逻辑】
+  1. 根据startDate和endDate查询时间范围内的所有账单。
+  2. 生成CSV格式字符串(含BOM头解决Excel乱码问题):
+     表头: 日期,类型,分类,金额,备注
+     每行: 将账单数据格式化为CSV行。
+  3. 将CSV内容上传到云存储:
+     cloud.uploadFile({
+       cloudPath: 'exports/用户OPENID/时间戳_财务导出.csv',
+       fileContent: Buffer.from(csvContent, 'utf8')
+     })
+  4. 返回fileID，前端通过wx.cloud.downloadFile下载并打开。
+
+【代码关键点】
+  let csvContent = '\uFEFF';  // BOM头，解决中文乱码
+  csvContent += '日期,类型,分类,金额,备注\n';
+  bills.forEach(bill => {
+    csvContent += `${dateStr},${typeStr},${categoryStr},${amountStr},${remarkStr}\n`;
+  });
+
+【意义】实现了完整的「查询->生成->上传->下载」导出链路，用户可在手机上直接打开CSV文件或转发分享。
+
+
+
+========== 第五章 前端页面完整讲解 ==========
+
+【总体说明】
+每个页面由4个文件组成: .js(逻辑)、.wxml(结构)、.wxss(样式)、.json(配置)。本章重点讲解每个页面的.js文件，因为它包含了页面的全部业务逻辑。所有页面在onShow生命周期中都会检查登录状态，未登录则拦截并引导登录。
+
+
+5.1 首页(明细) - pages/index/index
+
+【对应界面】底部TabBar第一个标签「明细」，显示当月所有收支记录列表。
+【界面元素】顶部月份选择器 + 当月收支汇总 + 账单列表 + 搜索入口 + 记账入口。
+
+【核心逻辑详解】
+
+(1) data初始数据
+  currentMonth: 当前月份字符串(如'2026-04')
+  expense/income: 当月支出/收入合计
+  bills: 账单数组
+  categories: 分类映射表(id->分类对象)
+
+(2) onLoad - 页面首次加载
+  计算当前年月，设置currentMonth。
+  调用loadAllCategories()预加载所有分类信息。
+
+(3) onShow - 每次页面显示时
+  调用app.checkLogin()检查登录状态。
+  未登录: 清空数据，调用app.requireLogin()弹出登录引导。
+  已登录: 调用loadBills()加载当月账单。
+  【意义】onShow而非onLoad中加载数据，保证从记账页返回后自动刷新。
+
+(4) loadAllCategories() - 加载全部分类
+  同时调用两次云函数getCategories(expense+income)。
+  使用Promise.all并行请求，将结果合并为catMap映射表。
+  【意义】后续渲染账单列表时，可通过分类ID快速查到名称和图标。
+
+(5) loadBills() - 加载账单列表
+  调用云函数getBills，传入当前月份。
+  遍历返回数据，累加expense和income。
+  格式化金额和日期用于界面显示。
+  【对应界面】页面中间的账单列表，每条显示分类图标、金额、日期。
+
+(6) onMonthChange - 切换月份
+  用户点击月份选择器后触发，更新currentMonth并重新加载。
+
+(7) deleteBill - 删除账单
+  弹出确认对话框，确认后调用云函数deleteBill。
+  删除成功后自动刷新列表。
+  【对应界面】账单列表中左滑出现的「删除」按钮。
+
+(8) navToDetail / navToSearch / navToRecord - 页面跳转
+  点击账单条目 -> 跳转详情页(传递账单ID)。
+  点击搜索图标 -> 跳转搜索页。
+  点击记账按钮 -> 切换到记账Tab。
+
+
+5.2 记账页 - pages/record/record
+
+【对应界面】底部TabBar第三个标签「记账」，用于新增或编辑一笔账单。
+【界面元素】收支类型切换 + 金额输入 + 分类选择网格 + 日期选择 + 备注输入 + 保存按钮。
+
+【核心逻辑详解】
+
+(1) 新增vs编辑模式
+  无参数进入 -> 新增模式，日期默认今天。
+  带id参数进入 -> 编辑模式，调用loadBillDetail加载已有数据回填表单。
+  【对应界面】编辑模式下导航栏标题变为「编辑账单」。
+
+(2) switchType - 切换收支类型
+  用户点击「支出/收入」标签，切换type并重新加载对应分类。
+  【对应界面】页面顶部的「支出 | 收入」切换标签。
+
+(3) loadCategories - 加载分类列表
+  调用云函数getCategories，按当前type获取分类。
+  如果当前选中的分类不在新列表中，自动选中第一个。
+  【对应界面】分类选择区域的图标网格。
+
+(4) smartCategorySuggest - 智能分类推荐(亮点功能)
+  当用户输入备注时，自动匹配关键词推荐分类。
+  内置关键词映射表，例如:
+    输入「午餐」「外卖」「火锅」-> 自动选中「餐饮」分类
+    输入「打车」「地铁」「加油」-> 自动选中「交通」分类
+    输入「淘宝」「京东」「超市」-> 自动选中「购物」分类
+    输入「房租」「水电」「物业」-> 自动选中「居住」分类
+    输入「电影」「游戏」「旅游」-> 自动选中「娱乐」分类
+    输入「医院」「药」「体检」  -> 自动选中「医疗」分类
+    输入「书」「课程」「学费」  -> 自动选中「教育」分类
+  匹配成功后弹出提示「已智能匹配: 餐饮」。
+  【对应界面】用户输入备注后，分类自动切换并弹出Toast提示。
+  【技术实现】纯前端关键词匹配，遍历keywordMap对象，找到第一个匹配项。
+
+(5) saveBill - 保存账单
+  校验金额是否有效(大于0)。
+  根据是否有id决定调用addBill(新增)还是updateBill(编辑)。
+  保存成功后，如果是支出类型，触发预算预警检查。
+  【对应界面】底部的「保存」按钮。
+
+(6) checkBudgetWarning - 预算超支预警(亮点功能)
+  保存支出后自动触发，同时获取当月预算和支出统计。
+  计算已用百分比:
+    超过100% -> 弹出红色警告「预算超支」，显示超出金额。
+    超过80%  -> 弹出黄色提醒「预算预警」，显示使用百分比。
+    低于80%  -> 正常跳转，不提醒。
+  【对应界面】保存后弹出的模态对话框，显示预算使用情况。
+
+
+5.3 账单详情页 - pages/detail/detail
+
+【对应界面】从首页点击某条账单进入，显示该笔账单的完整信息。
+【界面元素】金额、类型、分类名称、日期、备注、创建时间 + 编辑/删除按钮。
+
+【核心逻辑】
+  onLoad接收账单ID，调用云函数getBillDetail获取详情。
+  getCategoryName将分类ID转为中文名称(如food->餐饮)。
+  editBill -> 跳转到记账页的编辑模式(传递ID)。
+  deleteBill -> 确认后调用云函数删除，成功后返回上一页。
+
+
+5.4 搜索页 - pages/search/search
+
+【对应界面】从首页点击搜索图标进入，支持关键词+月份+类型组合搜索。
+【界面元素】搜索框 + 月份筛选 + 类型切换按钮 + 搜索结果列表。
+
+【核心逻辑】
+  onSearchInput - 用户输入关键词时实时触发搜索。
+  toggleTypeFilter - 循环切换筛选类型: 全部->支出->收入->全部。
+  doSearch - 调用云函数searchBills，传入keyword、month、type。
+  搜索结果格式化后展示，点击可跳转到账单详情页。
+  【技术要点】云函数中使用db.RegExp实现备注字段的模糊匹配。
+
+
+5.5 统计页 - pages/statistics/statistics
+
+【对应界面】底部TabBar第二个标签「统计」，显示当月收支分类占比环形图。
+【界面元素】月份选择 + 支出/收入切换 + 环形饼图 + 图例列表 + 分类明细。
+
+【核心逻辑详解】
+
+(1) 颜色映射表CHART_COLORS
+  定义了每个分类颜色标识对应的实际色值:
+  'bg-food': '#FFB74D'(橙色), 'bg-transport': '#64B5F6'(蓝色),
+  'bg-shopping': '#EF9A9A'(红色), 'bg-home': '#CE93D8'(紫色),
+  'bg-entertainment': '#80DEEA'(青色), 'bg-medical': '#A5D6A7'(绿色),
+  'bg-education': '#9FA8DA'(靛蓝), 'bg-salary': '#FFE082'(金色),
+  'bg-bonus': '#FFAB91'(珊瑚色), 'bg-default': '#BDBDBD'(灰色)
+  【意义】统计图表中每个分类用不同颜色区分。
+
+(2) loadData -> loadStatistics
+  先加载分类信息建立映射表，再调用getStatistics获取聚合数据。
+  计算每个分类的占比百分比。
+
+(3) buildPieStyle - 生成环形图样式(核心技术亮点)
+  使用CSS3的conic-gradient(圆锥渐变)生成饼图。
+  遍历统计数据，计算每个分类的角度区间:
+    segments.push(`${color} ${start}% ${end}%`)
+  最终生成样式字符串:
+    background: conic-gradient(#FFB74D 0% 35%, #64B5F6 35% 55%, ...)
+  这个样式直接应用到一个圆形div上，就形成了环形统计图。
+  【对应界面】页面中间的彩色环形饼图。
+  【技术优势】纯CSS实现，无需引入第三方图表库，包体积小、性能好。
+
+(4) legendList - 图例数据
+  每个图例包含分类名称、占比百分比、对应颜色，显示在饼图下方。
+
+
+5.6 财务报告页 - pages/report/report
+
+【对应界面】从统计页点击进入，生成当月的智能财务分析报告。
+【界面元素】财务健康评分 + 收支汇总 + 储蓄率 + 日均支出 + 智能分析 + 理财建议。
+
+【核心逻辑详解】
+
+(1) loadReportData - 加载报告数据
+  同时请求三个云函数(Promise.all并行):
+    getStatistics(支出统计)
+    getStatistics(收入统计)
+    getCategories(分类信息)
+  计算核心指标:
+    totalExpense / totalIncome: 总支出/总收入
+    netAmount: 净收入(收入-支出)
+    savingsRate: 储蓄率 = 净收入/总收入 x 100%
+    dailyAvg: 日均支出 = 总支出/当月天数
+
+(2) 财务健康评分算法
+  根据储蓄率自动评分:
+    储蓄率 > 50% -> 95分
+    储蓄率 > 30% -> 85分
+    储蓄率 > 10% -> 75分
+    储蓄率 > 0%  -> 65分
+    其他         -> 60分
+
+(3) 智能分析生成(analysisList)
+  根据实际数据动态生成分析文本:
+  「餐饮支出占比最高(45%)，金额1200.00元」
+  「本月结余3000.00元，储蓄率40%，财务状况健康」
+  「日均支出66.67元，本月共30天」
+
+(4) 理财建议生成(suggestionList)
+  根据财务状况动态生成建议:
+  储蓄率低 -> 「提高储蓄率: 建议每月收入的20%以上用于储蓄」
+  有最大支出项 -> 「优化餐饮支出: 建议设置该分类的月度预算上限」
+  有结余 -> 「合理规划结余: 可考虑存入定期或理财产品」
+
+(5) onShareAppMessage - 微信分享
+  支持将财务报告分享给微信好友，标题包含月份和健康评分。
+  【对应界面】右上角分享按钮。
+
+
+5.7 预算查看页 - pages/budget/budget
+
+【对应界面】底部TabBar第四个标签「预算」，显示当月预算使用进度。
+【界面元素】月份选择 + 总预算进度环 + 剩余金额 + 各分类预算进度条 + 设置入口。
+
+【核心逻辑详解】
+
+(1) loadData -> loadBudgetData
+  先加载支出分类信息，再分步请求预算数据和支出统计。
+  设置10秒超时保护，防止网络异常时一直显示loading。
+
+(2) renderBudget - 渲染预算数据
+  计算总预算使用率: percent = usedAmount / totalBudget x 100
+  计算每个分类的预算使用率，关联分类名称和颜色。
+  计算剩余金额remainAmount。
+  【对应界面】
+    页面顶部的环形进度条(显示总预算使用百分比)
+    下方每个分类的横向进度条
+
+(3) navToSetBudget - 跳转到预算设置页。
+
+
+5.8 预算设置页 - pages/budget-set/budget-set
+
+【对应界面】从预算页点击「设置预算」进入，设置当月总预算和分类预算。
+【界面元素】总预算输入框 + 各分类预算输入框列表 + 保存按钮。
+
+【核心逻辑】
+  onLoad: 获取当前月份，加载支出分类列表，再加载已有预算数据回填。
+  loadCurrentBudget: 如果已设置过预算，将金额回填到输入框。
+  saveBudget:
+    校验总预算金额有效。
+    收集所有填写了金额的分类预算。
+    调用云函数updateBudget保存。
+    成功后返回预算查看页。
+
+
+5.9 分类管理页 - pages/category-manage/category-manage
+
+【对应界面】从「我的」页面或记账页进入，管理收支分类。
+【界面元素】支出/收入切换 + 分类列表(图标+名称+颜色) + 编辑/删除按钮 + 新增按钮。
+
+【核心逻辑】
+  switchType: 切换支出/收入分类视图。
+  loadCategories: 调用云函数getCategories加载分类列表。
+  addCategory: 跳转到新增分类页，传递当前类型。
+  editCategory: 跳转到编辑分类页，传递分类ID、名称、图标、颜色。
+  deleteCategory: 确认后调用云函数deleteCategory删除(仅自定义分类可删)。
+
+
+5.10 新增/编辑分类页 - pages/category-add/category-add
+
+【对应界面】从分类管理页点击「新增」或「编辑」进入。
+【界面元素】分类名称输入 + 类型选择 + 图标选择网格(20个Emoji) + 颜色选择 + 保存。
+
+【核心逻辑】
+  提供20个Emoji图标供选择。
+  提供10种颜色供选择。
+  编辑模式: 通过URL参数接收editId、name、icon、color，回填表单。
+  saveCategory: 调用云函数addCategory，根据是否有editId决定新增或编辑。
+
+
+5.11 我的页面 - pages/mine/mine
+
+【对应界面】底部TabBar第五个标签「我的」，是用户中心和功能入口汇总。
+【界面元素】
+  未登录: 显示默认头像 + 「点击登录」按钮。
+  已登录: 用户头像和昵称 + 资产概览(总收入/总支出/净资产) + 功能入口列表。
+
+【核心逻辑详解】
+
+(1) checkLoginState - 检查登录状态
+  已登录: 显示用户信息，调用loadUserData加载资产数据。
+  未登录: 显示默认状态，引导登录。
+
+(2) login - 微信授权登录(核心流程)
+  调用wx.getUserProfile获取用户头像和昵称(需用户主动点击授权)。
+  调用云函数login，传入nickname和avatarUrl。
+  云函数返回成功后，调用app.setLoginState保存登录状态。
+  刷新页面显示用户信息和资产数据。
+  【对应界面】点击「登录」按钮后弹出微信授权弹窗。
+
+(3) loadUserData - 加载资产概览
+  调用云函数getBills获取当月所有账单。
+  累加收入和支出，计算净资产(收入-支出)。
+  【对应界面】页面中部的三个数字: 总收入、总支出、净资产。
+
+(4) toggleAmount - 切换金额显示/隐藏
+  点击眼睛图标，切换金额是否可见(隐私保护)。
+  【对应界面】金额区域旁的眼睛图标。
+
+(5) 功能入口导航(均带登录检查)
+  navToAA -> AA分账列表
+  navToCategory -> 分类管理
+  navToExport -> 数据导出
+  navToHelp -> 帮助与反馈(无需登录)
+  navToAbout -> 关于轻账(无需登录)
+  navToSettings -> 系统设置
+
+
+5.12 AA分账列表页 - pages/aa-list/aa-list
+
+【对应界面】从「我的」页面点击「AA分账」进入，显示所有分账记录。
+【界面元素】分账记录列表(总金额+人均+日期+成员数) + 新建按钮。
+
+【核心逻辑】
+  支持分页加载(每页10条)，上拉加载更多。
+  loadRecords: 调用云函数getAARecords，计算人均金额。
+  deleteRecord: 确认后删除，刷新列表。
+  viewDetail: 跳转到AA详情页。
+  navToCreate: 跳转到AA创建页。
+
+
+5.13 AA分账创建页 - pages/aa-record/aa-record
+
+【对应界面】从AA列表页点击「新建分账」进入。
+【界面元素】总金额输入 + 成员列表(可增删改名) + 均分/自定义切换 + 保存。
+
+【核心逻辑详解】
+
+(1) 成员管理
+  默认2人: 「我」和「好友1」。
+  addMember: 添加新成员，自动命名「好友N」。
+  deleteMember: 删除成员(至少保留1人)。
+  onMemberNameInput: 修改成员名称。
+
+(2) calculateShares - 计算分摊金额
+  均分模式(equal): 总金额除以人数，精确到两位小数。
+  自定义模式(custom): 用户手动输入每人金额。
+
+(3) saveAA - 保存分账
+  校验金额有效后，调用云函数saveAARecord。
+  成功后弹出结算结果对话框，显示总金额。
+
+
+5.14 AA分账详情页 - pages/aa-detail/aa-detail
+
+【对应界面】从AA列表点击某条记录进入，显示完整分账信息。
+【界面元素】总金额 + 分摊方式 + 日期 + 每个成员的名称和应付金额 + 删除按钮。
+
+【核心逻辑】
+  loadDetail: 调用云函数getAADetail获取详情。
+  deleteRecord: 确认后删除，返回列表页。
+
+
+5.15 数据导出页 - pages/export/export
+
+【对应界面】从「我的」页面点击「数据导出」进入。
+【界面元素】起止月份选择 + 是否包含备注开关 + 是否包含汇总开关 + 导出按钮。
+
+【核心逻辑详解】
+
+(1) 默认时间范围
+  startDate: 上个月。
+  endDate: 当前月。
+
+(2) startExport - 执行导出
+  调用云函数exportBills，传入时间范围和选项。
+  云函数返回fileID(云存储文件标识)。
+  调用wx.cloud.downloadFile下载文件到本地临时路径。
+  调用wx.openDocument打开CSV文件，支持转发分享。
+  【对应界面】点击「开始导出」后显示加载动画，完成后自动打开文件。
+
+
+5.16 系统设置页 - pages/settings/settings
+
+【对应界面】从「我的」页面点击「系统设置」进入。
+【界面元素】记账提醒开关 + 提醒时间选择 + 清除缓存按钮 + 退出登录按钮。
+
+【核心逻辑】
+  设置数据存储在本地缓存(wx.setStorageSync('settings'))。
+  toggleRemind: 开关记账提醒。
+  bindTimeChange: 设置提醒时间。
+  clearCache: 清除所有本地缓存(同时退出登录)，跳转到我的页面。
+  handleLogout: 退出登录，调用app.clearLoginState()，跳转到我的页面。
+  【对应界面】退出登录前弹出确认对话框。
+
+
+5.17 帮助与反馈页 - pages/help/help
+
+【对应界面】从「我的」页面点击「帮助与反馈」进入。
+【界面元素】常见问题列表、使用说明等静态内容。
+【代码】Page({ data: {} }) - 纯静态页面，内容由WXML直接编写。
+【意义】无需登录即可访问，属于访客可见的公开页面。
+
+
+5.18 关于轻账页 - pages/about/about
+
+【对应界面】从「我的」页面点击「关于轻账」进入。
+【界面元素】应用名称、版本号、开发者信息、隐私政策等静态内容。
+【代码】Page({ data: {} }) - 纯静态页面。
+【意义】无需登录即可访问，属于访客可见的公开页面。
+
+
+
+========== 第六章 系统使用指南(操作流程) ==========
+
+
+6.1 首次使用与登录
+
+步骤1: 在微信中打开「轻账」小程序。
+步骤2: 系统自动进入首页(明细页)，此时未登录，数据为空。
+步骤3: 点击底部「我的」标签，进入我的页面。
+步骤4: 点击「登录」按钮，微信弹出授权弹窗，允许获取头像和昵称。
+步骤5: 授权成功后，系统自动创建用户账号，页面显示用户信息和资产概览。同时系统自动初始化11个默认收支分类。
+
+【访客可用功能】未登录时可访问: 帮助与反馈、关于轻账。
+【登录后解锁】记账、明细、统计、预算、AA分账、数据导出、分类管理、系统设置。
+
+
+6.2 日常记账操作
+
+步骤1: 点击底部「记账」标签，进入记账页面。
+步骤2: 选择类型(支出/收入)，默认为支出。
+步骤3: 输入金额。
+步骤4: 选择分类(点击分类图标网格中的某个分类)。
+步骤5: 选择日期(默认今天，可修改)。
+步骤6: 输入备注(可选)。输入备注时系统会智能推荐分类，例如输入「午餐」自动选中「餐饮」。
+步骤7: 点击「保存」按钮。
+步骤8: 如果是支出且设置了预算，系统自动检查预算使用情况:
+  超过预算 -> 弹出红色超支警告。
+  使用超过80% -> 弹出黄色预警提醒。
+  正常范围 -> 直接跳转到首页。
+
+【编辑已有账单】
+  在首页点击某条账单 -> 进入详情页 -> 点击「编辑」-> 进入记账页编辑模式 -> 修改后保存。
+
+【删除账单】
+  方式一: 在首页左滑账单条目，点击「删除」。
+  方式二: 进入账单详情页，点击「删除」按钮。
+
+
+6.3 查看明细与搜索
+
+【查看明细】
+  点击底部「明细」标签，显示当月所有账单。
+  顶部显示当月总支出和总收入。
+  点击月份可切换查看其他月份。
+  点击任意账单可查看详情。
+
+【搜索账单】
+  在明细页点击搜索图标，进入搜索页。
+  输入关键词(匹配备注内容)。
+  可选择月份筛选和类型筛选(全部/支出/收入)。
+  搜索结果实时显示，点击可查看详情。
+
+
+6.4 统计分析与财务报告
+
+【统计分析】
+  点击底部「统计」标签，查看当月收支分类占比。
+  页面中央显示彩色环形饼图(CSS3 conic-gradient实现)。
+  下方显示图例和各分类金额明细。
+  可切换「支出/收入」查看不同类型的统计。
+  可切换月份查看历史统计。
+
+【财务报告】
+  在统计页点击「查看报告」进入财务报告页。
+  系统自动生成当月财务分析报告，包含:
+    财务健康评分(60~95分)
+    收支汇总(总收入、总支出、净收入)
+    储蓄率和日均支出
+    智能分析(最大支出项、财务状况评价等)
+    理财建议(根据实际数据动态生成)
+  可通过微信分享给好友。
+
+
+6.5 预算管理
+
+【设置预算】
+  点击底部「预算」标签 -> 点击「设置预算」。
+  输入当月总预算金额。
+  可选择为各个支出分类设置子预算。
+  点击「保存」完成设置。
+
+【查看预算】
+  预算页显示总预算使用进度(环形进度条)。
+  显示已用金额、剩余金额、使用百分比。
+  下方显示各分类预算的使用进度条。
+  可切换月份查看历史预算。
+
+【预算预警】
+  记账时如果支出导致预算使用超过80%，系统自动弹出预警。
+  超过100%时弹出超支警告，显示超出金额。
+
+
+6.6 分类管理
+
+【查看分类】
+  从「我的」页面点击「分类管理」进入。
+  可切换查看支出分类和收入分类。
+
+【新增自定义分类】
+  点击「新增分类」按钮。
+  输入分类名称，选择类型、图标(20个Emoji可选)、颜色(10种可选)。
+  点击保存，新分类出现在列表中，记账时可选择。
+
+【编辑分类】
+  点击分类旁的编辑按钮，可修改名称、图标、颜色。
+
+【删除分类】
+  点击删除按钮，确认后删除。
+  注意: 系统默认分类(如餐饮、交通等)不可删除，仅自定义分类可删。
+
+
+6.7 AA聚餐分账
+
+【创建分账】
+  步骤1: 从「我的」页面点击「AA分账」进入列表页。
+  步骤2: 点击「新建分账」。
+  步骤3: 输入总金额。
+  步骤4: 管理参与成员(默认2人，可增删、改名)。
+  步骤5: 选择分摊方式:
+    均分: 系统自动计算每人应付金额。
+    自定义: 手动输入每人金额。
+  步骤6: 点击「保存」，系统生成分账单并显示结算结果。
+
+【查看历史分账】
+  AA列表页显示所有历史分账记录。
+  每条显示总金额、人均金额、日期、成员数。
+  支持上拉加载更多(分页)。
+  点击可查看详情，包含每个成员的应付金额。
+
+【删除分账记录】
+  在列表页或详情页点击删除，确认后删除。
+
+
+6.8 数据导出
+
+步骤1: 从「我的」页面点击「数据导出」。
+步骤2: 选择起止月份(默认上月到本月)。
+步骤3: 选择是否包含备注信息。
+步骤4: 选择是否包含分类汇总。
+步骤5: 点击「开始导出」。
+步骤6: 系统在云端生成CSV文件，自动下载并打开。
+步骤7: 可通过微信「转发」功能将文件发送给他人。
+
+【导出文件格式】CSV(逗号分隔值)，可用Excel或WPS打开。
+【文件内容】日期、类型(支出/收入)、分类、金额、备注。
+
+
+6.9 系统设置与退出登录
+
+【系统设置】
+  从「我的」页面点击「系统设置」进入。
+  记账提醒: 开关提醒功能，设置提醒时间。
+  清除缓存: 清除本地缓存数据(同时退出登录)。
+
+【退出登录】
+  在系统设置页点击「退出登录」。
+  确认后清除登录状态，跳转到我的页面。
+  退出后所有需要登录的功能将被拦截，需重新授权登录。
+  云端数据不会丢失，重新登录后自动恢复。
+
+
+========== 文档结束 ==========
+
+本文档完整覆盖了「轻账」微信小程序个人财务管理系统的:
+  全局配置(app.js / app.json)
+  数据库设计(5个集合的全部字段说明)
+  后端云函数(19个云函数的完整逻辑讲解)
+  前端页面(18个页面的功能与代码说明)
+  系统使用指南(9个操作场景的完整步骤)
+
+如有疑问，可对照项目源代码中对应的文件进行查阅。

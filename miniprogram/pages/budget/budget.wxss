@@ -1,0 +1,149 @@
+/* 概览卡片 */
+.budget-overview {
+  background: linear-gradient(135deg, #07C160 0%, #09D66A 100%);
+  color: #FFFFFF;
+  padding: 50rpx 40rpx;
+  box-shadow: 0 12rpx 30rpx rgba(7, 193, 96, 0.2);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.budget-overview::after {
+  content: '';
+  position: absolute;
+  top: -20rpx;
+  right: -20rpx;
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.margin-bottom { margin-bottom: 30rpx; }
+.margin-top { margin-top: 20rpx; }
+
+.month {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.month-selector {
+  display: flex;
+  align-items: center;
+}
+
+.triangle-down-white {
+  width: 0;
+  height: 0;
+  border-left: 6rpx solid transparent;
+  border-right: 6rpx solid transparent;
+  border-top: 8rpx solid #FFFFFF;
+  margin-left: 10rpx;
+}
+
+.budget-val-section {
+  margin-bottom: 20rpx;
+}
+
+.budget-amount {
+  font-size: 48rpx;
+  font-weight: bold;
+  font-family: 'DIN Alternate', sans-serif;
+}
+
+.btn-edit {
+  background: #FFFFFF;
+  color: #07C160;
+  padding: 10rpx 24rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* 进度条 */
+.progress-wrap {
+  margin: 30rpx 0 20rpx;
+}
+
+.progress-bg {
+  height: 20rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10rpx;
+  overflow: hidden;
+  box-shadow: inset 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+}
+
+.progress-bar {
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 10rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.info-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 分类预算 */
+.category-budget {
+  margin-top: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.budget-item {
+  margin-bottom: 40rpx;
+}
+
+.icon-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.bg-food { background-color: #FFF3E0; }
+.bg-transport { background-color: #E3F2FD; }
+.bg-shopping { background-color: #FFEBEE; }
+.bg-home { background-color: #F3E5F5; }
+.bg-entertainment { background-color: #E0F7FA; }
+.bg-medical { background-color: #E8F5E9; }
+.bg-education { background-color: #E8EAF6; }
+.bg-salary { background-color: #FFF8E1; }
+.bg-bonus { background-color: #FBE9E7; }
+.bg-default { background-color: #F5F5F5; }
+
+.item-name {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.item-amount {
+  font-size: 26rpx;
+  color: #666666;
+  font-family: 'DIN Alternate', sans-serif;
+}
+
+.mini-progress-bg {
+  height: 8rpx;
+  background: #F0F2F5;
+  border-radius: 4rpx;
+  margin-top: 16rpx;
+  overflow: hidden;
+}
+
+.mini-progress-bar {
+  height: 100%;
+  border-radius: 4rpx;
+}
+
+.bg-warning { background-color: #FF9F00; } /* 接近预算警告 */
+.bg-primary { background-color: #00B5FF; }
+.bg-success { background-color: #07C160; }

@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="help-header">
+    <text class="title">帮助中心</text>
+    <text class="desc">常见问题与操作指引</text>
+  </view>
+
+  <view class="help-list">
+    <view class="card help-item">
+      <text class="question">1. 如何开始记账？</text>
+      <text class="answer">点击底部菜单的“记账”按钮，输入金额并选择分类，点击保存即可完成一笔账单记录。</text>
+    </view>
+
+    <view class="card help-item">
+      <text class="question">2. 如何修改或删除账单？</text>
+      <text class="answer">在“明细”页面，点击任意一笔账单可以进入详情页进行编辑，长按账单项可以弹出删除确认框。</text>
+    </view>
+
+    <view class="card help-item">
+      <text class="question">3. 预算功能怎么使用？</text>
+      <text class="answer">在“预算”页面点击“设置预算”，可以设置全月总预算和各个分类的详细预算。系统会自动根据您的支出情况显示进度条。</text>
+    </view>
+
+    <view class="card help-item">
+      <text class="question">4. AA 记账是什么？</text>
+      <text class="answer">适用于聚餐等多人分账场景。在“我的”-“AA聚餐”中，输入总金额和参与人，系统会自动计算人均分摊金额并记录。</text>
+    </view>
+
+    <view class="card help-item">
+      <text class="question">5. 数据安全吗？</text>
+      <text class="answer">所有数据存储在微信官方云开发平台，由微信提供安全保障，仅您个人可见。</text>
+    </view>
+  </view>
+
+  <view class="contact-section flex-col align-center">
+    <text class="tip">仍有问题？</text>
+    <button class="contact-btn" open-type="contact">联系客服</button>
+  </view>
+</view>

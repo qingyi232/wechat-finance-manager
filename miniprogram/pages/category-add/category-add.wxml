@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="header">
+    <text class="title">添加自定义分类</text>
+    <text class="desc">让账单更有个性</text>
+  </view>
+
+  <view class="card input-section">
+    <text class="label">分类名称</text>
+    <input class="name-input" placeholder="请输入分类名称 (最多4个字)" maxlength="4" value="{{name}}" bindinput="onNameInput" focus />
+  </view>
+
+  <view class="card type-section">
+    <text class="label">分类类型</text>
+    <view class="tab-box flex-row">
+      <view class="tab {{type === 'expense' ? 'active' : ''}}" bindtap="switchType" data-type="expense">支出</view>
+      <view class="tab {{type === 'income' ? 'active' : ''}}" bindtap="switchType" data-type="income">收入</view>
+    </view>
+  </view>
+
+  <view class="card icon-section">
+    <text class="label">选择图标</text>
+    <view class="icon-grid">
+      <block wx:for="{{icons}}" wx:key="*this">
+        <view class="icon-item {{selectedIcon === item ? 'active' : ''}}" bindtap="selectIcon" data-icon="{{item}}">
+          <view class="icon-preview">{{item}}</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="card color-section">
+    <text class="label">选择颜色</text>
+    <view class="color-grid">
+      <block wx:for="{{colors}}" wx:key="id">
+        <view class="color-item {{selectedColor === item.id ? 'active' : ''}}" bindtap="selectColor" data-id="{{item.id}}">
+          <view class="color-preview {{item.id}}"></view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="bottom-btns">
+    <button class="save-btn" bindtap="saveCategory">确认添加</button>
+  </view>
+</view>

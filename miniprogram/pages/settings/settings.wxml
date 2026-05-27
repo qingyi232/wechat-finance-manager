@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="settings-list card">
+    <view class="settings-item flex-row justify-between align-center">
+      <text class="item-label">开启记账提醒</text>
+      <switch color="#07C160" checked="{{remindOpen}}" bindchange="toggleRemind"></switch>
+    </view>
+    <view class="divider"></view>
+    <view class="settings-item flex-row justify-between align-center" wx:if="{{remindOpen}}">
+      <text class="item-label">提醒时间</text>
+      <picker mode="time" value="{{remindTime}}" bindchange="bindTimeChange">
+        <text class="item-value">{{remindTime}}</text>
+      </picker>
+    </view>
+  </view>
+
+  <view class="settings-list card">
+    <view class="settings-item flex-row justify-between align-center">
+      <text class="item-label">货币单位</text>
+      <text class="item-value">人民币 (¥)</text>
+    </view>
+    <view class="divider"></view>
+    <view class="settings-item flex-row justify-between align-center">
+      <text class="item-label">语言设置</text>
+      <text class="item-value">简体中文</text>
+    </view>
+  </view>
+
+  <view class="settings-list card">
+    <view class="settings-item flex-row justify-between align-center" bindtap="clearCache">
+      <text class="item-label">清除缓存</text>
+      <text class="arrow-right"></text>
+    </view>
+  </view>
+
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+</view>

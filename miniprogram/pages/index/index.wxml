@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- 顶部概览区域：采用清爽渐变背景，突出财务数据 -->
+  <view class="overview-header">
+    <view class="header-top flex-row justify-between align-center">
+      <picker mode="date" fields="month" value="{{currentMonth}}" bindchange="onMonthChange">
+        <view class="month-selector">
+          <text class="month-text">{{currentMonth}}</text>
+          <view class="triangle-down"></view>
+        </view>
+      </picker>
+      <view class="search-icon-btn" bindtap="navToSearch">
+        <icon type="search" size="20" color="#FFFFFF"></icon>
+      </view>
+    </view>
+    
+    <view class="data-panel">
+      <view class="expense-box">
+        <text class="label">本月支出 (元)</text>
+        <text class="amount expense-amount">{{expense}}</text>
+      </view>
+      <view class="income-box">
+        <text class="label">本月收入 (元)</text>
+        <text class="amount">{{income}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日概览 (简化版，仅展示列表) -->
+  <view class="daily-summary flex-row justify-between align-center">
+    <text class="date-text">账单明细</text>
+  </view>
+
+  <!-- 账单列表 -->
+  <scroll-view class="bill-list" scroll-y>
+    <!-- 加载中骨架屏 -->
+    <view wx:if="{{loading}}" style="padding: 20rpx;">
+      <view class="bill-item card skeleton" style="height: 140rpx; width: 90%;" wx:for="{{3}}" wx:key="index"></view>
+    </view>
+
+    <block wx:else>
+      <block wx:for="{{bills}}" wx:key="_id">
+        <view class="bill-item card flex-row align-center justify-between" hover-class="bill-item-active" bindtap="navToDetail" bindlongpress="deleteBill" data-id="{{item._id}}">
+          <view class="flex-row align-center">
+            <view class="icon-box {{categories[item.category].color || 'bg-default'}}">
+              <text class="icon-text">{{categories[item.category].icon || '账'}}</text>
+            </view>
+            <view class="bill-info flex-col">
+              <text class="bill-title">{{item.remark || '无备注'}}</text>
+              <text class="bill-desc text-secondary">{{item.dateStr}}</text>
+            </view>
+          </view>
+          <text class="bill-cost {{item.type === 'expense' ? 'text-danger' : 'text-success'}}">
+            {{item.type === 'expense' ? '-' : '+'}} {{item.amountStr}}
+          </text>
+        </view>
+      </block>
+      
+      <view wx:if="{{bills.length === 0}}" class="empty-state flex-col align-center">
+        <view class="empty-icon">📝</view>
+        <text class="empty-text text-secondary">暂无账单记录，点击右下角记一笔吧</text>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 悬浮记账按钮 -->
+  <view class="float-btn" hover-class="float-btn-hover" bindtap="navToRecord">+</view>
+</view>

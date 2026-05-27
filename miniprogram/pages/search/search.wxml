@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-header flex-row align-center">
+    <view class="search-bar flex-row align-center">
+      <icon type="search" size="18" color="#999"></icon>
+      <input class="search-input" placeholder="搜索备注或分类" value="{{keyword}}" bindinput="onSearchInput" focus />
+      <view class="clear-btn" wx:if="{{keyword}}" bindtap="clearSearch">×</view>
+    </view>
+    <view class="cancel-btn" bindtap="goBack">取消</view>
+  </view>
+
+  <!-- 筛选条件 -->
+  <view class="filter-section flex-row">
+    <picker mode="date" fields="month" value="{{filterMonth}}" bindchange="onMonthChange">
+      <view class="filter-item {{filterMonth ? 'active' : ''}}">
+        <text>{{filterMonth || '月份'}}</text>
+        <view class="triangle-down"></view>
+      </view>
+    </picker>
+    <view class="filter-item {{filterType !== 'all' ? 'active' : ''}}" bindtap="toggleTypeFilter">
+      <text>{{filterType === 'all' ? '类型' : (filterType === 'expense' ? '支出' : '收入')}}</text>
+      <view class="triangle-down"></view>
+    </view>
+  </view>
+
+  <!-- 搜索结果列表 -->
+  <scroll-view class="result-list" scroll-y>
+    <block wx:for="{{results}}" wx:key="_id">
+      <view class="bill-item card flex-row align-center justify-between" bindtap="viewDetail" data-id="{{item._id}}">
+        <view class="flex-row align-center">
+          <view class="icon-box icon-{{item.category}}">
+            <text class="icon-text">{{item.categoryName[0]}}</text>
+          </view>
+          <view class="bill-info flex-col">
+            <text class="bill-title">{{item.remark || item.categoryName}}</text>
+            <text class="bill-desc text-secondary">{{item.dateStr}}</text>
+          </view>
+        </view>
+        <text class="bill-cost {{item.type === 'expense' ? 'text-danger' : 'text-success'}}">
+          {{item.type === 'expense' ? '-' : '+'}} {{item.amountStr}}
+        </text>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view wx:if="{{results.length === 0 && keyword}}" class="empty-state flex-col align-center">
+      <view class="empty-icon">🔍</view>
+      <text class="empty-text text-secondary">没有找到匹配的记录</text>
+    </view>
+    <view wx:if="{{!keyword && results.length === 0}}" class="empty-state flex-col align-center">
+      <view class="empty-icon">💡</view>
+      <text class="empty-text text-secondary">输入关键词搜索账单</text>
+    </view>
+  </scroll-view>
+</view>

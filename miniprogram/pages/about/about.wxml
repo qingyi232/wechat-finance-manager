@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="logo-section flex-col align-center">
+    <view class="logo-box">
+      <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    </view>
+    <text class="app-name">轻账</text>
+    <text class="version">Version 1.0.0</text>
+  </view>
+
+  <view class="card about-card">
+    <view class="section-title">产品简介</view>
+    <text class="content">轻账是一款基于微信小程序的个人财务管理系统，致力于为用户提供最纯粹、最高效的记账体验。我们坚持简洁设计，拒绝复杂臃肿的功能，让每一笔收支都清晰可见。</text>
+  </view>
+
+  <view class="card feature-card">
+    <view class="section-title">核心特色</view>
+    <view class="feature-item">
+      <text class="dot">·</text>
+      <text class="feature-text">清爽无广告：纯粹的记账工具</text>
+    </view>
+    <view class="feature-item">
+      <text class="dot">·</text>
+      <text class="feature-text">云端同步：多端实时同步，数据永不丢失</text>
+    </view>
+    <view class="feature-item">
+      <text class="dot">·</text>
+      <text class="feature-text">智能分析：自动生成财务健康报告</text>
+    </view>
+    <view class="feature-item">
+      <text class="dot">·</text>
+      <text class="feature-text">社交AA：轻松解决聚餐算账难题</text>
+    </view>
+  </view>
+
+  <view class="footer-section">
+    <text class="copyright">© 2026 轻账开发团队 版权所有</text>
+  </view>
+</view>

@@ -1,0 +1,39 @@
+<view class="container">
+  <!-- 顶部金额背景 -->
+  <view class="header-section flex-col align-center justify-center">
+    <view class="category-icon icon-{{bill.category}}">
+      <text>{{bill.categoryName[0]}}</text>
+    </view>
+    <text class="category-name">{{bill.categoryName}}</text>
+    <text class="amount {{bill.type === 'expense' ? 'text-danger' : 'text-success'}}">{{bill.type === 'expense' ? '-' : '+'}} {{bill.amountStr}}</text>
+  </view>
+
+  <!-- 详情列表 -->
+  <view class="card detail-card">
+    <view class="detail-item flex-row justify-between">
+      <text class="label">类型</text>
+      <text class="value">{{bill.type === 'expense' ? '支出' : (bill.type === 'income' ? '收入' : '转账')}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="detail-item flex-row justify-between">
+      <text class="label">日期</text>
+      <text class="value">{{bill.dateStr}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="detail-item flex-row justify-between">
+      <text class="label">备注</text>
+      <text class="value">{{bill.remark || '无备注'}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="detail-item flex-row justify-between">
+      <text class="label">创建时间</text>
+      <text class="value">{{bill.createTimeStr}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-btns flex-row">
+    <button class="btn-edit" bindtap="editBill">编辑</button>
+    <button class="btn-delete" bindtap="deleteBill">删除</button>
+  </view>
+</view>

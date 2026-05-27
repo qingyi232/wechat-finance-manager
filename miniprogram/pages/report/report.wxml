@@ -1,0 +1,74 @@
+<view class="container">
+  <!-- 报告头部 -->
+  <view class="report-header">
+    <view class="date-selector flex-row align-center">
+      <text class="current-date">{{month}}财务报告</text>
+      <view class="triangle-down"></view>
+    </view>
+    <view class="score-card flex-col align-center">
+      <text class="score-title">财务健康度</text>
+      <text class="score-value">{{score}}</text>
+      <text class="score-desc">{{score >= 80 ? '表现优秀，继续保持！' : '仍有优化空间，加油！'}}</text>
+    </view>
+  </view>
+
+  <!-- 核心数据概览 -->
+  <view class="card summary-card flex-row justify-between">
+    <view class="summary-item flex-col align-center">
+      <text class="label">本月结余</text>
+      <text class="value text-success">{{netAmount}}</text>
+    </view>
+    <view class="divider-v"></view>
+    <view class="summary-item flex-col align-center">
+      <text class="label">储蓄率</text>
+      <text class="value">{{savingsRate}}%</text>
+    </view>
+    <view class="divider-v"></view>
+    <view class="summary-item flex-col align-center">
+      <text class="label">日均支出</text>
+      <text class="value">{{dailyAvg}}</text>
+    </view>
+  </view>
+
+  <!-- 智能分析卡片 -->
+  <view class="card analysis-card">
+    <view class="section-header flex-row align-center">
+      <view class="section-icon icon-analysis"></view>
+      <text class="section-title">智能分析</text>
+    </view>
+    <view class="analysis-content">
+      <block wx:for="{{analysisList}}" wx:key="text">
+        <view class="analysis-item">
+          <view class="dot bg-{{item.type}}"></view>
+          <text class="analysis-text">{{item.text}}</text>
+        </view>
+      </block>
+      <view wx:if="{{analysisList.length === 0}}" class="analysis-item">
+        <view class="dot bg-primary"></view>
+        <text class="analysis-text">暂无数据，开始记账后即可生成分析。</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 财务建议 -->
+  <view class="card suggestion-card">
+    <view class="section-header flex-row align-center">
+      <view class="section-icon icon-suggestion"></view>
+      <text class="section-title">理财建议</text>
+    </view>
+    <view class="suggestion-list">
+      <block wx:for="{{suggestionList}}" wx:key="title">
+        <view class="suggestion-item">
+          <text class="tip-title">{{index + 1}}. {{item.title}}</text>
+          <text class="tip-content">{{item.content}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-btns flex-row justify-between">
+    <button class="btn-share" open-type="share">分享报告</button>
+    <button class="btn-save" bindtap="saveAsImage">保存为图片</button>
+  </view>
+</view>

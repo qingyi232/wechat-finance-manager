@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 预算概览 -->
+  <view class="budget-overview card">
+    <view class="flex-row justify-between align-center margin-bottom">
+      <picker mode="date" fields="month" value="{{currentMonth}}" bindchange="onMonthChange">
+        <view class="month-selector">
+          <text class="month">{{currentMonth}} 总预算</text>
+          <view class="triangle-down-white"></view>
+        </view>
+      </picker>
+      <view class="btn-edit text-success" bindtap="navToSetBudget">设置预算</view>
+    </view>
+    
+    <view class="budget-val-section">
+      <text class="budget-amount">¥ {{totalBudget}}</text>
+    </view>
+    
+    <view class="progress-wrap">
+      <view class="progress-bg">
+        <view class="progress-bar" style="width: {{percent}}%;"></view>
+      </view>
+    </view>
+    
+    <view class="flex-row justify-between margin-top text-secondary">
+      <text class="info-text">已用: ¥ {{usedAmount}} ({{percent}}%)</text>
+      <text class="info-text">剩余: ¥ {{remainAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 分类预算 -->
+  <view class="category-budget card">
+    <text class="section-title">分类预算进度</text>
+    
+    <block wx:for="{{categoryBudgets}}" wx:key="categoryId">
+      <view class="budget-item flex-col">
+        <view class="flex-row justify-between align-center">
+          <view class="flex-row align-center">
+            <view class="icon-dot bg-{{item.categoryId}}"></view>
+            <text class="item-name">{{item.name}}</text>
+          </view>
+          <text class="item-amount">{{item.spent}} / {{item.amount}}</text>
+        </view>
+        <view class="mini-progress-bg">
+          <view class="mini-progress-bar {{item.percent > 80 ? 'bg-warning' : 'bg-primary'}}" style="width: {{item.percent}}%;"></view>
+        </view>
+      </view>
+    </block>
+
+    <view wx:if="{{categoryBudgets.length === 0}}" class="empty-state text-secondary flex-col align-center">
+      <text style="margin: 40rpx 0;">暂无分类预算设置</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="aa-header">
+    <text class="title">AA 聚餐记账</text>
+    <text class="subtitle">轻松分账，告别算账烦恼</text>
+  </view>
+
+  <!-- 总金额输入 -->
+  <view class="card amount-card flex-col">
+    <text class="label">总金额 (元)</text>
+    <view class="flex-row align-center justify-between">
+      <text class="currency">¥</text>
+      <input class="amount-input" type="digit" placeholder="0.00" value="{{totalAmount}}" bindinput="onAmountInput" focus />
+    </view>
+  </view>
+
+  <!-- 参与人管理 -->
+  <view class="card members-card">
+    <view class="flex-row justify-between align-center margin-bottom">
+      <text class="section-title">参与成员</text>
+      <text class="btn-add text-success" bindtap="addMember">+ 添加成员</text>
+    </view>
+    
+    <view class="member-list">
+      <block wx:for="{{members}}" wx:key="index">
+        <view class="member-item flex-row align-center justify-between">
+          <view class="flex-row align-center">
+            <view class="member-avatar">{{item.name[0]}}</view>
+            <input class="member-name" value="{{item.name}}" data-index="{{index}}" bindinput="onMemberNameInput" placeholder="输入姓名" />
+          </view>
+          <view class="flex-row align-center">
+            <text class="member-share">¥ {{item.share}}</text>
+            <view class="btn-delete" bindtap="deleteMember" data-index="{{index}}">×</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <!-- 分摊方式 -->
+  <view class="card mode-card">
+    <text class="section-title">分摊方式</text>
+    <view class="mode-switch flex-row">
+      <view class="mode-item {{splitMode === 'equal' ? 'active' : ''}}" bindtap="switchMode" data-mode="equal">按人头平分</view>
+      <view class="mode-item {{splitMode === 'custom' ? 'active' : ''}}" bindtap="switchMode" data-mode="custom">按比例/金额</view>
+    </view>
+    <view class="mode-desc text-secondary">
+      {{splitMode === 'equal' ? '所有人平摊总金额' : '手动输入每个人的分摊金额'}}
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-action">
+    <view class="summary-box flex-row justify-between align-center">
+      <text class="summary-text">共 {{members.length}} 人参与</text>
+      <text class="summary-amount text-success">人均: ¥ {{avgAmount}}</text>
+    </view>
+    <button class="save-btn" bindtap="saveAA">发起结算</button>
+  </view>
+</view>
